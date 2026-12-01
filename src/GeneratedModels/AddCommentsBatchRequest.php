@@ -8,7 +8,7 @@ class AddCommentsBatchRequest extends BaseModel
     public function __construct(
         /** @var array<AddCommentRequest>|null */
         #[ArrayOf(AddCommentRequest::class)]
-        public ?array $comments = null, // List of comments to add
+        public ?array $comments = null, // List of comments to add (max 100)
     ) {
     }
 
