@@ -136,6 +136,7 @@ use GetStream\GeneratedModels\MessageDeletedEvent;
 use GetStream\GeneratedModels\MessageFlaggedEvent;
 use GetStream\GeneratedModels\MessageNewEvent;
 use GetStream\GeneratedModels\MessageReadEvent;
+use GetStream\GeneratedModels\MessageSchemaViolationEvent;
 use GetStream\GeneratedModels\MessageUnblockedEvent;
 use GetStream\GeneratedModels\MessageUndeletedEvent;
 use GetStream\GeneratedModels\MessageUpdatedEvent;
@@ -160,6 +161,7 @@ use GetStream\GeneratedModels\PollVoteChangedEvent;
 use GetStream\GeneratedModels\PollVoteRemovedEvent;
 use GetStream\GeneratedModels\ReactionDeletedEvent;
 use GetStream\GeneratedModels\ReactionNewEvent;
+use GetStream\GeneratedModels\ReactionSchemaViolationEvent;
 use GetStream\GeneratedModels\ReactionUpdatedEvent;
 use GetStream\GeneratedModels\ReminderCreatedEvent;
 use GetStream\GeneratedModels\ReminderDeletedEvent;
@@ -357,6 +359,7 @@ class Webhook
     public const EVENT_TYPE_MESSAGE_NEW = 'message.new';
     public const EVENT_TYPE_MESSAGE_PENDING = 'message.pending';
     public const EVENT_TYPE_MESSAGE_READ = 'message.read';
+    public const EVENT_TYPE_MESSAGE_SCHEMA_VIOLATION = 'message.schema_violation';
     public const EVENT_TYPE_MESSAGE_UNBLOCKED = 'message.unblocked';
     public const EVENT_TYPE_MESSAGE_UNDELETED = 'message.undeleted';
     public const EVENT_TYPE_MESSAGE_UPDATED = 'message.updated';
@@ -379,6 +382,7 @@ class Webhook
     public const EVENT_TYPE_POLL_VOTE_REMOVED = 'poll.vote_removed';
     public const EVENT_TYPE_REACTION_DELETED = 'reaction.deleted';
     public const EVENT_TYPE_REACTION_NEW = 'reaction.new';
+    public const EVENT_TYPE_REACTION_SCHEMA_VIOLATION = 'reaction.schema_violation';
     public const EVENT_TYPE_REACTION_UPDATED = 'reaction.updated';
     public const EVENT_TYPE_REMINDER_CREATED = 'reminder.created';
     public const EVENT_TYPE_REMINDER_DELETED = 'reminder.deleted';
@@ -620,6 +624,7 @@ class Webhook
             'message.new' => MessageNewEvent::class,
             'message.pending' => PendingMessageEvent::class,
             'message.read' => MessageReadEvent::class,
+            'message.schema_violation' => MessageSchemaViolationEvent::class,
             'message.unblocked' => MessageUnblockedEvent::class,
             'message.undeleted' => MessageUndeletedEvent::class,
             'message.updated' => MessageUpdatedEvent::class,
@@ -642,6 +647,7 @@ class Webhook
             'poll.vote_removed' => PollVoteRemovedEvent::class,
             'reaction.deleted' => ReactionDeletedEvent::class,
             'reaction.new' => ReactionNewEvent::class,
+            'reaction.schema_violation' => ReactionSchemaViolationEvent::class,
             'reaction.updated' => ReactionUpdatedEvent::class,
             'reminder.created' => ReminderCreatedEvent::class,
             'reminder.deleted' => ReminderDeletedEvent::class,

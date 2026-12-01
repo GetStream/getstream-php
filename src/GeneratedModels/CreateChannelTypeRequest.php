@@ -48,6 +48,7 @@ class CreateChannelTypeRequest extends BaseModel
         public ?string $pushLevel = null, // Default push notification level for the channel type. One of: all, all_mentions, mentions, direct_mentions, none
         public ?ChatPreferences $chatPreferences = null,
         public ?bool $voiceTranscription = null, // Transcribe voice recording attachments.
+        public ?AutoTranslationConfig $autoTranslation = null, // Auto translation settings. Unset fields take the default on a channel type and keep the channel type's value in config overrides.
     ) {
     }
 
