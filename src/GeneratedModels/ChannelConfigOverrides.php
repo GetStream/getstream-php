@@ -26,6 +26,7 @@ class ChannelConfigOverrides extends BaseModel
         public ?bool $sharedLocations = null, // Enable/disable shared locations
         public ?bool $countMessages = null, // Enable/disable message counting
         public ?bool $voiceTranscription = null, // Enables or disables transcription of voice recordings
+        public ?AutoTranslationConfig $autoTranslation = null, // Auto translation settings. Unset fields take the default on a channel type and keep the channel type's value in config overrides.
     ) {
     }
 
