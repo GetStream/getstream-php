@@ -205,8 +205,8 @@ jobs:
           # Keeps the fields of schemas and operations present in both specs; a new or removed one stands for its own fields.
           kept() { while read -r f; do if grep -Eqx "(type|op) ${f%%.*}" "$RUNNER_TEMP/old" && grep -Eqx "(type|op) ${f%%.*}" "$RUNNER_TEMP/new"; then echo "$f"; fi; done; }
           group() { awk -F. -v word="$1" '{ f[$1] = (f[$1] ? f[$1] ", " : "") $2 } END { for (t in f) print f[t] " " word " " t }' | sort; }
-          # The approved wire breaking changes the new spec brings, as chat allowlisted them, one "ticket TAB line" each. With lines on both sides it diffs the lines, since chat may append one under a header an earlier tag published; against a current spec from before the lines, it takes the lines of each new ticket. A new go ticket has no PHP lines, so the Breaking changes check leaves it to a human, as it does a new spec without lines.
-          pairs() { yq -r '.info."x-stream-breaking-change-lines" // {} | to_entries | .[] | .key as $t | (.value.wire // [])[] | $t + "\t" + .' "$RUNNER_TEMP/$1.yaml"; }
+          # The approved breaking changes the new spec brings, as chat allowlisted them, one "ticket TAB line" each: its wire lines and its getstream-php sdk lines. With lines on both sides it diffs the lines, since chat may append one under a header an earlier tag published; against a current spec from before the lines, it takes the lines of each new ticket. A new go ticket has no PHP lines, so the Breaking changes check leaves it to a human, as it does a new spec without lines.
+          pairs() { yq -r '.info."x-stream-breaking-change-lines" // {} | to_entries | .[] | .key as $t | (.value.wire // []) + (.value.sdk // [] | map(select(test("^getstream-php ")))) | .[] | $t + "\t" + .' "$RUNNER_TEMP/$1.yaml"; }
           tickets() { yq -r '.info."x-stream-breaking-changes" | (.wire // []) + (.go // []) | .[]' "$RUNNER_TEMP/$1.yaml"; }
           : > "$RUNNER_TEMP/breaking"
           if yq -e '.info."x-stream-breaking-change-lines"' "$RUNNER_TEMP/$current.yaml" > /dev/null 2>&1; then
@@ -214,34 +214,18 @@ jobs:
           elif yq -e '.info."x-stream-breaking-changes"' "$RUNNER_TEMP/$current.yaml" > /dev/null 2>&1; then
             pairs "$TAG" | awk -F'\t' 'FILENAME != "-" { old[$0]; next } !($1 in old)' <(tickets "$current") - > "$RUNNER_TEMP/breaking"
           fi
-          # One entry per schema or endpoint: "Schema: change; change". The list stops well below GitHub's 65,536-character PR body. release-please keeps one BREAKING CHANGE footer per entry, and only its last line.
+          # One entry per schema, endpoint or PHP class: "Schema: change; change", with an sdk line's repo and file left out. An sdk line goes in backticks, so markdown keeps it as written, and is left out when it removes a method or type the inventory already removes. The list stops well below GitHub's 65,536-character PR body. release-please keeps one BREAKING CHANGE footer per entry, and only its last line.
           breaking() {
             cut -f2 "$RUNNER_TEMP/breaking" | sort -u \
               | awk '
+                  FILENAME != "-" { gone[$0]; next }
+                  sub(/^getstream-php /, "") { sub(/^[^ ]+: /, ""); t = $0; sub(/^type /, "", t); sub(/[.( ].*/, "", t); m = $0; sub(/[( ].*/, "", m); sub(/.*\./, "", m); if (/ removed$/ && ((/^type / ? "type " t : "op " m) in gone)) next; p = (t in g) ? g[t] "; " : ""; g[t] = p "`" $0 "`"; next }
                   match($0, /^(GET|POST|PUT|PATCH|DELETE) [^ ]+ /) { t = substr($0, 1, RLENGTH - 1); p = (t in g) ? g[t] "; " : t ": "; g[t] = p substr($0, RLENGTH + 1); next }
                   match($0, /'\''[A-Z][A-Za-z0-9_]*\//) { t = substr($0, RSTART + 1, RLENGTH - 2); p = (t in g) ? g[t] "; " : ""; g[t] = p $0; next }
                   { g[$0] = $0 }
-                  END { for (t in g) print t "\t" g[t] }' \
+                  END { for (t in g) print t "\t" g[t] }' <(comm -23 "$RUNNER_TEMP/old" "$RUNNER_TEMP/new") - \
               | sort | awk -F'\t' '{ e = sprintf("feat: change %s\n\nBREAKING CHANGE: %s\n", $1, $2); if (size + length(e) > 40000) { more++; next } size += length(e); printf "%s", e }
                   END { if (more) printf "feat: change %d more APIs\n\nBREAKING CHANGE: %d more API changes are left out to fit the PR body\n", more, more }'
-          }
-          # PHP callers pass arguments by position or by name, and a generator change alone moves neither in the spec. So the generated methods before and after are compared too: each removed method, and each method whose arguments were renamed, moved, lost a default or gained a required one, gets a footer. A default added to an existing argument, or a type made nullable, is compatible, unless an optional argument comes before it, which rebinds positional calls. The README asks callers to pass optional query parameters by name, but code and guides written before it pass them by position, so a moved optional argument still gets a footer until the generator takes them by name only. Removals the spec diff already lists are left out.
-          surface() {
-            # One line per method, "file TAB name TAB arguments", with signatures that span lines joined.
-            defs() { awk -v f="$1" '/^ *public (static )?function / { s = ""; on = 1 } on { s = s " " $0; if ($0 ~ /[{;] *$/) { on = 0; gsub(/[ \t]+/, " ", s); gsub(/\( /, "(", s); gsub(/,? \)/, ")", s); if (match(s, /public (static )?function [A-Za-z0-9_]+\(/)) { m = substr(s, RSTART, RLENGTH - 1); a = substr(s, RSTART + RLENGTH); sub(/\)[^)]*$/, "", a); sub(/.* /, "", m); print f "\t" m "\t" a } } }'; }
-            for f in $(git ls-tree --name-only HEAD src/Generated/ | grep '\.php$'); do git show "HEAD:$f" | defs "$(basename "$f" .php)"; done | sort -u > "$RUNNER_TEMP/old-defs"
-            for f in src/Generated/*.php; do [ ! -e "$f" ] || defs "$(basename "$f" .php)" < "$f"; done | sort -u > "$RUNNER_TEMP/new-defs"
-            removed op > "$RUNNER_TEMP/spec-removed"
-            awk -F'\t' '
-              function name(f, m) { return (f == "ChatTrait" ? "ChatClient" : f == "VideoTrait" ? "VideoClient" : f == "ModerationTrait" ? "ModerationClient" : f == "FeedsTrait" ? "FeedsV3Client" : f == "FeedMethods" ? "Feed" : f == "CommonTrait" ? "Client" : f) "::" m "()" }
-              function ext(o, n,   a, b, k, j, i, x, y, opt) { k = o == "" ? 0 : split(o, a, ", "); j = n == "" ? 0 : split(n, b, ", "); if (j < k) return 0; for (i = 1; i <= k; i++) { x = a[i]; sub(/ = .*/, "", x); y = b[i]; sub(/ = .*/, "", y); if ((x != y && "?" x != y) || (a[i] ~ / = / && b[i] !~ / = /) || (opt && a[i] !~ / = / && b[i] ~ / = /)) return 0; if (a[i] ~ / = /) opt = 1 } for (i = k + 1; i <= j; i++) if (b[i] !~ / = /) return 0; return 1 }
-              FILENAME == ARGV[1] { old[$1 FS $2] = $3; next }
-              { new[$1 FS $2] = $3 }
-              END { for (k in old) { split(k, p, FS); if (!(k in new)) print "gone" FS p[2] FS name(p[1], p[2]); else if (!ext(old[k], new[k])) print "moved" FS p[2] FS name(p[1], p[2]) " takes (" new[k] ") instead of (" old[k] ")" } }' "$RUNNER_TEMP/old-defs" "$RUNNER_TEMP/new-defs" \
-              | sort | while IFS=$'\t' read -r kind key text; do
-                if [ "$kind" = gone ]; then grep -qxF "$key" "$RUNNER_TEMP/spec-removed" || printf 'feat: remove %s\n\nBREAKING CHANGE: removes %s\n' "$text" "$text"
-                else printf 'feat: change %s\n\nBREAKING CHANGE: %s\n' "${text%% takes *}" "$text"; fi
-              done
           }
           # generate.sh never deletes a model file, so a removed type whose class the package still ships gets no footer.
           {
@@ -250,7 +234,6 @@ jobs:
             added field | kept | group to | sed 's/^/feat: add /'
             { removed op; removed type | { grep -vxFf <(find src/GeneratedModels -name '*.php' -exec basename {} .php \; 2> /dev/null) || true; }; removed field | kept | group from; } | while read -r r; do printf 'feat: remove %s\n\nBREAKING CHANGE: removes %s\n' "$r" "$r"; done
             breaking
-            surface
           } | awk '
               # GitHub caps a PR body at 65,536 characters, so entries past 60,000 fold into one, which keeps a footer when any of them had one.
               function flush() { if (e == "") return; if (size + length(e) > 60000) { more++; if (e ~ /\nBREAKING CHANGE: /) brk = 1 } else { if (size) print ""; print e; size += length(e) + 1 } e = "" }
