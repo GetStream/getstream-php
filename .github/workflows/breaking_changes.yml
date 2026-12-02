@@ -116,15 +116,15 @@ jobs:
         run: |
           set -euo pipefail
           # PHP callers pass arguments by position or by name. Each removed method, and each method whose arguments were renamed, moved, lost a default or gained a required one, breaks them. A default added to an existing argument, or a type widened (made nullable, given another union member, or dropped), is compatible, unless an optional argument comes before it, which rebinds positional calls. The README asks callers to pass optional query parameters by name, but code and guides written before it pass them by position, so a moved optional argument still breaks until the generator takes them by name only. Model constructors take named arguments only, as the README says, so src/GeneratedModels is not compared.
-          # One line per method, "file TAB name TAB arguments", with signatures that span lines joined.
-          defs() { awk -v f="$1" '/^ *public (static )?function / { s = ""; on = 1 } on { s = s " " $0; if ($0 ~ /[{;}] *$/) { on = 0; gsub(/[ \t]+/, " ", s); gsub(/\( /, "(", s); gsub(/,? \)/, ")", s); if (match(s, /public (static )?function [A-Za-z0-9_]+\(/)) { m = substr(s, RSTART, RLENGTH - 1); a = substr(s, RSTART + RLENGTH); sub(/\)[^)]*$/, "", a); sub(/.* /, "", m); print f "\t" m "\t" a } } }'; }
+          # One line per method, "file TAB name TAB arguments" with "static " before a static method's name, and signatures that span lines joined.
+          defs() { awk -v f="$1" '/^ *public (static )?function / { s = ""; on = 1 } on { s = s " " $0; if ($0 ~ /[{;}] *$/) { on = 0; gsub(/[ \t]+/, " ", s); gsub(/\( /, "(", s); gsub(/,? \)/, ")", s); if (match(s, /public (static )?function [A-Za-z0-9_]+\(/)) { m = substr(s, RSTART, RLENGTH - 1); a = substr(s, RSTART + RLENGTH); sub(/\)[^)]*$/, "", a); st = m ~ / static / ? "static " : ""; sub(/.* /, "", m); print f "\t" st m "\t" a } } }'; }
           surface() { for f in $(git ls-tree -r --name-only "$1" -- src | grep '\.php$' | grep -v '^src/GeneratedModels/'); do git show "$1:$f" | defs "$f"; done | sort -u; }
           # The checkout is the merge commit, whose first parent is the base tip, so the difference is this PR's alone.
           surface HEAD^1 > "$RUNNER_TEMP/old-defs"
           surface HEAD > "$RUNNER_TEMP/new-defs"
           # Methods are keyed by the class callers reach them through, so moving one between a trait and its class is no removal.
           awk -F'\t' '
-            function name(f, m) { sub(/.*\//, "", f); sub(/\.php$/, "", f); return (f == "ChatTrait" ? "ChatClient" : f == "VideoTrait" ? "VideoClient" : f == "ModerationTrait" ? "ModerationClient" : f == "FeedsTrait" ? "FeedsV3Client" : f == "FeedMethods" ? "Feed" : f == "CommonTrait" ? "Client" : f) "::" m "()" }
+            function name(f, m,   st) { sub(/.*\//, "", f); sub(/\.php$/, "", f); st = sub(/^static /, "", m) ? "static " : ""; return st (f == "ChatTrait" ? "ChatClient" : f == "VideoTrait" ? "VideoClient" : f == "ModerationTrait" ? "ModerationClient" : f == "FeedsTrait" ? "FeedsV3Client" : f == "FeedMethods" ? "Feed" : f == "CommonTrait" ? "Client" : f) "::" m "()" }
             # A new type that keeps every old one (an added union member, ?T, mixed, or no type) still accepts what callers pass.
             function wide(x, y,   tx, ty, u, s, i, k) {
               if (x == y) return 1
