@@ -82,9 +82,9 @@ jobs:
           bang='^[a-z]+(\([^)]*\))?!:'
           hold="If auto-merge is on, turn it off before adding '!', or the major merges as soon as this check passes."
           if [[ $TITLE =~ $bang ]]; then
-            # The regen writes footers from wire lines only, so a `!` speaks for no other added ticket until a human names it here.
+            # A `!` speaks for no added ticket outside LINED until a human names it here.
             unlined=
-            [ -z "$added" ] || unlined=$(comm -23 <(printf '%s\n' "$added") <(yq -r '.info."x-stream-breaking-changes".wire // [] | .[]' "$RUNNER_TEMP/spec.yaml" | sort))
+            [ -z "$added" ] || unlined=$(comm -23 <(printf '%s\n' "$added") <(yq -r "$LINED | .[]" "$RUNNER_TEMP/spec.yaml" | sort))
             missing=$(while read -r ticket; do [ -z "$ticket" ] || [[ $BODY == *"$ticket"* ]] || echo "$ticket"; done <<< "$unlined")
             if [ -z "$missing" ]; then echo "the title marks a major"; exit 0; fi
             echo "::error::The title marks a major, but no footer covers ${missing//$'\n'/, }, which has no PHP lines. Name each in the PR body once you have judged it, with a BREAKING CHANGE footer if it breaks this SDK."
@@ -117,7 +117,7 @@ jobs:
           set -euo pipefail
           # PHP callers pass arguments by position or by name. Each removed method, and each method whose arguments were renamed, moved, lost a default or gained a required one, breaks them. A default added to an existing argument, or a type made nullable, is compatible, unless an optional argument comes before it, which rebinds positional calls. The README asks callers to pass optional query parameters by name, but code and guides written before it pass them by position, so a moved optional argument still breaks until the generator takes them by name only. Model constructors take named arguments only, as the README says, so src/GeneratedModels is not compared.
           # One line per method, "file TAB name TAB arguments", with signatures that span lines joined.
-          defs() { awk -v f="$1" '/^ *public (static )?function / { s = ""; on = 1 } on { s = s " " $0; if ($0 ~ /[{;] *$/) { on = 0; gsub(/[ \t]+/, " ", s); gsub(/\( /, "(", s); gsub(/,? \)/, ")", s); if (match(s, /public (static )?function [A-Za-z0-9_]+\(/)) { m = substr(s, RSTART, RLENGTH - 1); a = substr(s, RSTART + RLENGTH); sub(/\)[^)]*$/, "", a); sub(/.* /, "", m); print f "\t" m "\t" a } } }'; }
+          defs() { awk -v f="$1" '/^ *public (static )?function / { s = ""; on = 1 } on { s = s " " $0; if ($0 ~ /[{;}] *$/) { on = 0; gsub(/[ \t]+/, " ", s); gsub(/\( /, "(", s); gsub(/,? \)/, ")", s); if (match(s, /public (static )?function [A-Za-z0-9_]+\(/)) { m = substr(s, RSTART, RLENGTH - 1); a = substr(s, RSTART + RLENGTH); sub(/\)[^)]*$/, "", a); sub(/.* /, "", m); print f "\t" m "\t" a } } }'; }
           surface() { for f in $(git ls-tree -r --name-only "$1" -- src | grep '\.php$' | grep -v '^src/GeneratedModels/'); do git show "$1:$f" | defs "$f"; done | sort -u; }
           # The checkout is the merge commit, whose first parent is the base tip, so the difference is this PR's alone.
           surface HEAD^1 > "$RUNNER_TEMP/old-defs"
@@ -135,10 +135,11 @@ jobs:
           bang='^[a-z]+(\([^)]*\))?!:'
           if [[ $TITLE =~ $bang ]]; then echo "the title marks a major"; exit 0; fi
           if [ "$NOT_BREAKING" = true ]; then echo "labelled sdk-not-breaking"; exit 0; fi
-          echo "::error::This PR breaks the public API (listed above). Prefer a compatible change. To release a major, add '!' to the PR title; if no customer can hit these, label the PR sdk-not-breaking. If auto-merge is on, turn it off before adding '!', or the major merges as soon as this check passes."
+          echo "::error::This PR breaks the public API (listed above). Prefer a compatible change. To release a major, add '!' to the PR title, plus a BREAKING CHANGE footer if the body has a BEGIN_COMMIT_OVERRIDE block; if no customer can hit these, label the PR sdk-not-breaking. If auto-merge is on, turn it off before adding '!', or the major merges as soon as this check passes."
           exit 1
       # release-please reads a BEGIN_COMMIT_OVERRIDE block in place of the title, so the block releases a major only through a BREAKING CHANGE footer, whatever the title says.
       - name: Title and changelog agree on a major
+        if: ${{ !cancelled() }}
         env:
           TITLE: ${{ github.event.pull_request.title }}
           BODY: ${{ github.event.pull_request.body }}
