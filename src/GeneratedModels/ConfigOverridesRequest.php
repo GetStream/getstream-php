@@ -26,6 +26,7 @@ class ConfigOverridesRequest extends BaseModel
         public ?string $pushLevel = null, // Overrides the push notification level for this channel
         public ?ChatPreferences $chatPreferences = null,
         public ?bool $voiceTranscription = null, // Enable/disable transcription of voice recordings in this channel
+        public ?AutoTranslationConfig $autoTranslation = null, // Auto translation settings. Unset fields take the default on a channel type and keep the channel type's value in config overrides.
     ) {
     }
 

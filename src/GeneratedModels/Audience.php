@@ -19,6 +19,7 @@ class Audience extends BaseModel
         /** @var array<ConcurrencyMinute>|null */
         #[ArrayOf(ConcurrencyMinute::class)]
         public ?array $concurrencyByMinute = null,
+        public ?ConcurrencyBuckets $concurrencyMaxBy5min = null,
     ) {
     }
 
