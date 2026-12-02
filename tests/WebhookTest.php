@@ -222,6 +222,7 @@ class WebhookTest extends TestCase
             'ingress.error' => ['ingress.error', 'IngressErrorEvent'],
             'ingress.started' => ['ingress.started', 'IngressStartedEvent'],
             'ingress.stopped' => ['ingress.stopped', 'IngressStoppedEvent'],
+            'ingress.stream_key.rejected' => ['ingress.stream_key.rejected', 'IngressStreamKeyRejectedEvent'],
             'member.added' => ['member.added', 'MemberAddedEvent'],
             'member.removed' => ['member.removed', 'MemberRemovedEvent'],
             'member.updated' => ['member.updated', 'MemberUpdatedEvent'],
