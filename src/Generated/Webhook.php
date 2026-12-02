@@ -127,6 +127,7 @@ use GetStream\GeneratedModels\FollowUpdatedEvent;
 use GetStream\GeneratedModels\IngressErrorEvent;
 use GetStream\GeneratedModels\IngressStartedEvent;
 use GetStream\GeneratedModels\IngressStoppedEvent;
+use GetStream\GeneratedModels\IngressStreamKeyRejectedEvent;
 use GetStream\GeneratedModels\KickedUserEvent;
 use GetStream\GeneratedModels\MaxStreakChangedEvent;
 use GetStream\GeneratedModels\MemberAddedEvent;
@@ -351,6 +352,7 @@ class Webhook
     public const EVENT_TYPE_INGRESS_ERROR = 'ingress.error';
     public const EVENT_TYPE_INGRESS_STARTED = 'ingress.started';
     public const EVENT_TYPE_INGRESS_STOPPED = 'ingress.stopped';
+    public const EVENT_TYPE_INGRESS_STREAM_KEY_REJECTED = 'ingress.stream_key.rejected';
     public const EVENT_TYPE_MEMBER_ADDED = 'member.added';
     public const EVENT_TYPE_MEMBER_REMOVED = 'member.removed';
     public const EVENT_TYPE_MEMBER_UPDATED = 'member.updated';
@@ -616,6 +618,7 @@ class Webhook
             'ingress.error' => IngressErrorEvent::class,
             'ingress.started' => IngressStartedEvent::class,
             'ingress.stopped' => IngressStoppedEvent::class,
+            'ingress.stream_key.rejected' => IngressStreamKeyRejectedEvent::class,
             'member.added' => MemberAddedEvent::class,
             'member.removed' => MemberRemovedEvent::class,
             'member.updated' => MemberUpdatedEvent::class,
