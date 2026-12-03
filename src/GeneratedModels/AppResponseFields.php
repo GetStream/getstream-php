@@ -84,6 +84,7 @@ class AppResponseFields extends BaseModel
         public ?bool $memberCustomOnTypingEventsEnabled = null,
         public ?bool $twoWayBlockEffectEnabled = null,
         public ?bool $beforeMessageSendHookSystemMessages = null,
+        public ?bool $enableHookPayloadCompression = null, // Whether outbound webhook payloads (HTTP, SQS, SNS and Pub/Sub) are gzip-compressed.
         public ?AgentReviewSettingsPayload $agentReview = null, // Settings for the moderation agent reviewer, which reviews moderation outcomes and proposes or applies an action.
         public ?AgentReviewSettingsPayload $effectiveAgentReview = null, // Settings for the moderation agent reviewer, which reviews moderation outcomes and proposes or applies an action.
         public ?MessageMarksConfig $messageMarks = null, // The app's message marks policy: the mark types it defines or overrides, and the privacy switch. The channel type's mark_types says which of them are on in its channels.
