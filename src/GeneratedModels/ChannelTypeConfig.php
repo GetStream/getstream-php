@@ -51,6 +51,8 @@ class ChannelTypeConfig extends BaseModel
         public ?ChatPreferences $chatPreferences = null,
         public ?bool $voiceTranscription = null,
         public ?AutoTranslationConfig $autoTranslation = null, // Auto translation settings. Unset fields take the default on a channel type and keep the channel type's value in config overrides.
+        public ?int $messageEditWindow = null,
+        public ?int $messageDeleteWindow = null,
         /** @var array<Command>|null */
         #[ArrayOf(Command::class)]
         public ?array $commands = null,
