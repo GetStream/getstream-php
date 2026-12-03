@@ -49,6 +49,8 @@ class CreateChannelTypeRequest extends BaseModel
         public ?ChatPreferences $chatPreferences = null,
         public ?bool $voiceTranscription = null, // Transcribe voice recording attachments.
         public ?AutoTranslationConfig $autoTranslation = null, // Auto translation settings. Unset fields take the default on a channel type and keep the channel type's value in config overrides.
+        public ?int $messageEditWindow = null, // Seconds after creation during which the author can edit their own message, 0 means no limit
+        public ?int $messageDeleteWindow = null, // Seconds after creation during which the author can delete their own message, 0 means no limit
     ) {
     }
 
