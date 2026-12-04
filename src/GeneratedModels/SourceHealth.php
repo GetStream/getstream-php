@@ -14,6 +14,7 @@ class SourceHealth extends BaseModel
         /** @var array<PublisherSession>|null */
         #[ArrayOf(PublisherSession::class)]
         public ?array $publisherSessions = null,
+        public ?bool $screenshareUsed = null,
     ) {
     }
 
