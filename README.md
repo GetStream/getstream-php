@@ -10,6 +10,31 @@ Install via Composer:
 composer require getstream/getstream-php
 ```
 
+## Current version
+
+**v13** is the current major version of `getstream/getstream-php`. The latest release is on the [releases page](https://github.com/GetStream/getstream-php/releases). Docs: [Chat](https://getstream.io/chat/docs/php/), [Video](https://getstream.io/video/docs/api/), [Feeds](https://getstream.io/activity-feeds/docs/php/) and [Moderation](https://getstream.io/moderation/docs/php/).
+
+## Build with AI coding agents
+
+Stream's [agent skills](https://getstream.io/agent-skills/docs/installation/) give AI coding agents such as Claude Code, Cursor and Codex current knowledge of Stream's SDKs and docs. Install the Stream CLI and the skills:
+
+```bash
+curl -fsSL https://getstream.io/cli.sh | bash
+getstream init
+```
+
+Then ask the `/stream` skill, for example:
+
+```
+/stream how do I create a user token with the PHP SDK?
+```
+
+To let your agent look up Stream API endpoints and query your Stream apps, add [Stream's MCP server](https://getstream.io/cli/docs/mcp/). In Claude Code:
+
+```bash
+claude mcp add --transport http stream https://mcp.getstream.io/mcp
+```
+
 ## Upgrading from v12?
 
 See [v12 → v13](MIGRATION_v12_to_v13.md). HTTP JSON is unchanged. `getActivity`, campaign responses, and the new enum constants changed. Property types stay `string`.
