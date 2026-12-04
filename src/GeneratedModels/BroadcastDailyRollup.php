@@ -21,6 +21,7 @@ class BroadcastDailyRollup extends BaseModel
         #[ArrayOf(TopBroadcast::class)]
         public ?array $topBroadcasts = null,
         public ?int $broadcastsWithScreenshare = null,
+        public ?RollupReceivedResolution $receivedResolution = null,
     ) {
     }
 
