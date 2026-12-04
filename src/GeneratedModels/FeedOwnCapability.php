@@ -13,6 +13,7 @@ class FeedOwnCapability
     public const ADD_ACTIVITY_REACTION = 'add-activity-reaction';
     public const ADD_COMMENT = 'add-comment';
     public const ADD_COMMENT_REACTION = 'add-comment-reaction';
+    public const BAN_FEED_MEMBER = 'ban-feed-member';
     public const CREATE_FEED = 'create-feed';
     public const DELETE_ANY_ACTIVITY = 'delete-any-activity';
     public const DELETE_ANY_COMMENT = 'delete-any-comment';

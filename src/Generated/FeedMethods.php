@@ -87,6 +87,17 @@ trait FeedMethods
         return $this->feedsV3Client->pinActivity($this->feedGroup, $this->feedId, $activityID, $requestData);
     }
     /**
+     * Query the current bans for one feed, newest first. Requires feed moderation permission. Active bans are returned by default.
+     *
+     * @param ?GeneratedModels\QueryFeedBansRequest $requestData
+     * @return StreamResponse<GeneratedModels\QueryFeedBansResponse>
+     * @throws StreamException
+     */
+    public function queryFeedBans(
+        ?GeneratedModels\QueryFeedBansRequest $requestData = null): StreamResponse {
+        return $this->feedsV3Client->queryFeedBans($this->feedGroup, $this->feedId, $requestData);
+    }
+    /**
      * Changes the visibility of an existing feed. Follow reconciliation (rewriting pending follows on loosening, or removing disallowed follows/members on tightening) runs asynchronously in the background; the response returns optimistically with the intended visibility.
      *
      * @param GeneratedModels\ChangeFeedVisibilityRequest $requestData
