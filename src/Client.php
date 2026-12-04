@@ -218,11 +218,11 @@ class Client
         ]);
 
         // Check if this is an upload request (needs multipart/form-data) - like Go SDK
-        if ($body instanceof GeneratedModels\ImageUploadRequest || $body instanceof GeneratedModels\FileUploadRequest) {
+        $isImage = $body instanceof GeneratedModels\ImageUploadRequest || $body instanceof GeneratedModels\UploadChannelRequest;
+        if ($isImage || $body instanceof GeneratedModels\FileUploadRequest || $body instanceof GeneratedModels\UploadChannelFileRequest) {
             unset($headers['Content-Type']); // Let Guzzle set multipart Content-Type
 
             $multipart = [];
-            $isImage = $body instanceof GeneratedModels\ImageUploadRequest;
 
             // File field
             if ($body->file !== null) {
