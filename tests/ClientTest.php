@@ -161,6 +161,29 @@ class ClientTest extends TestCase
     /**
      * @test
      */
+    public function createUserTokenClaimsCannotOverrideUserId(): void
+    {
+        $client = ClientBuilder::fromEnv()
+            ->httpClient($this->mockHttpClient)
+            ->build();
+
+        $token = $client->createUserToken('user-123', [
+            'user_id' => 'other-user',
+            'USER_ID' => '',
+            "u\u{017F}er_id" => '',
+            'role' => 'admin',
+        ], 3600);
+
+        $parts = explode('.', $token);
+        $payload = json_decode(base64_decode(strtr($parts[1], '-_', '+/'), true), true);
+        self::assertSame('user-123', $payload['user_id']);
+        self::assertSame('user_id', array_key_last($payload));
+        self::assertSame('admin', $payload['role']);
+    }
+
+    /**
+     * @test
+     */
     public function listQueryParamsAreSentCommaSeparated(): void
     {
         $client = ClientBuilder::fromEnv()

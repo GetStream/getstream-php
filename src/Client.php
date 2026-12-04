@@ -260,7 +260,7 @@ class Client
      * Generate a user token for client-side authentication.
      *
      * @param string   $userId     The user ID
-     * @param array    $claims     Additional claims
+     * @param array    $claims     Additional claims. They cannot override the user ID.
      * @param int|null $expiration Token expiration in seconds (null for no expiration)
      *
      * @return string JWT token
