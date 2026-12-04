@@ -235,7 +235,7 @@ trait ModerationTrait
         return StreamResponse::fromJson($this->makeRequest('POST', $path, $queryParams, $requestData), GeneratedModels\BulkActionAppealsResponse::class);
     }
     /**
-     * Ban a user from a channel or the entire app
+     * Ban a user from a feed, channel or the entire app
      *
      * @param GeneratedModels\BanRequest $requestData
      * @return StreamResponse<GeneratedModels\ModerationBanResponse>
@@ -941,7 +941,7 @@ trait ModerationTrait
         return StreamResponse::fromJson($this->makeRequest('POST', $path, $queryParams, $requestData), GeneratedModels\SubmitModerationFeedbackResponse::class);
     }
     /**
-     * Unban a user from a channel or globally.
+     * Unban a user from a feed, channel or globally.
      *
      * @param GeneratedModels\UnbanRequest $requestData
      * @param string $targetUserID
@@ -949,10 +949,11 @@ trait ModerationTrait
      * @param ?string $createdBy
      * @param ?bool $removeFutureChannelsBan
      * @param ?string $channelType
+     * @param ?string $feedFid
      * @return StreamResponse<GeneratedModels\UnbanResponse>
      * @throws StreamException
      */
-    public function unban(GeneratedModels\UnbanRequest $requestData, string $targetUserID, ?string $channelCid = null, ?string $createdBy = null, ?bool $removeFutureChannelsBan = null, ?string $channelType = null): StreamResponse {
+    public function unban(GeneratedModels\UnbanRequest $requestData, string $targetUserID, ?string $channelCid = null, ?string $createdBy = null, ?bool $removeFutureChannelsBan = null, ?string $channelType = null, ?string $feedFid = null): StreamResponse {
         $path = '/api/v2/moderation/unban';
 
         $queryParams = [];
@@ -970,6 +971,9 @@ trait ModerationTrait
         }
         if ($channelType !== null) {
             $queryParams['channel_type'] = $channelType;
+        }
+        if ($feedFid !== null) {
+            $queryParams['feed_fid'] = $feedFid;
         }
         return StreamResponse::fromJson($this->makeRequest('POST', $path, $queryParams, $requestData), GeneratedModels\UnbanResponse::class);
     }
