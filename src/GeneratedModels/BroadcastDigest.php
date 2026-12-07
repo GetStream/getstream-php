@@ -16,6 +16,7 @@ class BroadcastDigest extends BaseModel
         public ?Segments $segments = null,
         public ?Joins $joins = null,
         public ?Coverage $coverage = null,
+        public ?ReceivedResolution $receivedResolution = null,
     ) {
     }
 
