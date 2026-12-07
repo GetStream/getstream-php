@@ -18,6 +18,7 @@ class PublisherSession extends BaseModel
         public ?float $sendQualityScore = null,
         public ?float $avgJitterMs = null,
         public ?EncodingProfile $encoding = null,
+        public ?PublishedTracks $publishedTracks = null,
     ) {
     }
 

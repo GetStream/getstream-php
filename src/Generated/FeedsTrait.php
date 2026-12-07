@@ -1270,6 +1270,24 @@ trait FeedsTrait
         return StreamResponse::fromJson($this->makeRequest('POST', $path, $queryParams, $requestData), GeneratedModels\PinActivityResponse::class);
     }
     /**
+     * Query the current bans for one feed, newest first. Requires feed moderation permission. Active bans are returned by default.
+     *
+     * @param string $feedGroupID
+     * @param string $feedID
+     * @param ?GeneratedModels\QueryFeedBansRequest $requestData
+     * @return StreamResponse<GeneratedModels\QueryFeedBansResponse>
+     * @throws StreamException
+     */
+    public function queryFeedBans(string $feedGroupID, string $feedID, ?GeneratedModels\QueryFeedBansRequest $requestData = null): StreamResponse {
+        $path = '/api/v2/feeds/feed_groups/{feed_group_id}/feeds/{feed_id}/bans/query';
+        $path = str_replace('{feed_group_id}', (string) $feedGroupID, $path);
+        $path = str_replace('{feed_id}', (string) $feedID, $path);
+
+        $queryParams = [];
+        $requestData ??= new GeneratedModels\QueryFeedBansRequest();
+        return StreamResponse::fromJson($this->makeRequest('POST', $path, $queryParams, $requestData), GeneratedModels\QueryFeedBansResponse::class);
+    }
+    /**
      * Changes the visibility of an existing feed. Follow reconciliation (rewriting pending follows on loosening, or removing disallowed follows/members on tightening) runs asynchronously in the background; the response returns optimistically with the intended visibility.
      *
      * @param string $feedGroupID

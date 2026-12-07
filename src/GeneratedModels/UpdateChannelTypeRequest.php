@@ -47,6 +47,9 @@ class UpdateChannelTypeRequest extends BaseModel
         public ?string $pushLevel = null, // Sets the push notification level for a channel type
         public ?ChatPreferences $chatPreferences = null,
         public ?bool $voiceTranscription = null,
+        public ?AutoTranslationConfig $autoTranslation = null, // Auto translation settings. Unset fields take the default on a channel type and keep the channel type's value in config overrides.
+        public ?int $messageEditWindow = null,
+        public ?int $messageDeleteWindow = null,
         public ?array $commands = null, // List of commands that channel supports
     ) {
     }

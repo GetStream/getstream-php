@@ -53,7 +53,7 @@ class JWTGenerator
             $payload['exp'] = $now + $expiration;
         }
 
-        return JWT::encode($payload, $this->secret, $this->algorithm);
+        return $this->encode($payload);
     }
 
     /**
@@ -85,7 +85,21 @@ class JWTGenerator
         unset($payload['user_id']);
         $payload['user_id'] = $userId;
 
-        return JWT::encode($payload, $this->secret, $this->algorithm);
+        return $this->encode($payload);
+    }
+
+    private function encode(array $payload): string
+    {
+        $hash = ['HS256' => 'sha256', 'HS384' => 'sha384', 'HS512' => 'sha512'][$this->algorithm] ?? null;
+        if ($hash === null) {
+            return JWT::encode($payload, $this->secret, $this->algorithm);
+        }
+
+        // Signed by hand: php-jwt 7 refuses an HMAC key shorter than the hash, and the API accepts any app secret.
+        $unsigned = JWT::urlsafeB64Encode(JWT::jsonEncode(['typ' => 'JWT', 'alg' => $this->algorithm]))
+            . '.' . JWT::urlsafeB64Encode(JWT::jsonEncode($payload));
+
+        return $unsigned . '.' . JWT::urlsafeB64Encode(hash_hmac($hash, $unsigned, $this->secret, true));
     }
 
     /**

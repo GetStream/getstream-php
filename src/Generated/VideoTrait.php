@@ -1144,6 +1144,79 @@ trait VideoTrait
         return StreamResponse::fromJson($this->makeRequest('GET', $path, $queryParams, $requestData), GeneratedModels\GetEdgesResponse::class);
     }
     /**
+     * Creates a stream key for the app's static RTMP ingest URL. Bind it to a call before streaming
+     *
+     * @param GeneratedModels\CreateIngressStreamKeyRequest $requestData
+     * @return StreamResponse<GeneratedModels\CreateIngressStreamKeyResponse>
+     * @throws StreamException
+     */
+    public function createIngressStreamKey(GeneratedModels\CreateIngressStreamKeyRequest $requestData): StreamResponse {
+        $path = '/api/v2/video/ingress/stream_keys';
+
+        $queryParams = [];
+        return StreamResponse::fromJson($this->makeRequest('POST', $path, $queryParams, $requestData), GeneratedModels\CreateIngressStreamKeyResponse::class);
+    }
+    /**
+     * Deletes a stream key. New connections with its secret are rejected. Streams already live are not affected
+     *
+     * @param string $id
+     * @return StreamResponse<GeneratedModels\DeleteIngressStreamKeyResponse>
+     * @throws StreamException
+     */
+    public function deleteIngressStreamKey(string $id): StreamResponse {
+        $path = '/api/v2/video/ingress/stream_keys/{id}';
+        $path = str_replace('{id}', (string) $id, $path);
+
+        $queryParams = [];
+        $requestData = null;
+        return StreamResponse::fromJson($this->makeRequest('DELETE', $path, $queryParams, $requestData), GeneratedModels\DeleteIngressStreamKeyResponse::class);
+    }
+    /**
+     * Returns a stream key with its secret, so it can be shown again to a streamer who lost it
+     *
+     * @param string $id
+     * @return StreamResponse<GeneratedModels\GetIngressStreamKeyResponse>
+     * @throws StreamException
+     */
+    public function getIngressStreamKey(string $id): StreamResponse {
+        $path = '/api/v2/video/ingress/stream_keys/{id}';
+        $path = str_replace('{id}', (string) $id, $path);
+
+        $queryParams = [];
+        $requestData = null;
+        return StreamResponse::fromJson($this->makeRequest('GET', $path, $queryParams, $requestData), GeneratedModels\GetIngressStreamKeyResponse::class);
+    }
+    /**
+     * Removes a stream key's binding. New connections are rejected as no_binding until it is bound again. Streams already live are not affected
+     *
+     * @param string $id
+     * @return StreamResponse<GeneratedModels\UnbindIngressStreamKeyResponse>
+     * @throws StreamException
+     */
+    public function unbindIngressStreamKey(string $id): StreamResponse {
+        $path = '/api/v2/video/ingress/stream_keys/{id}/binding';
+        $path = str_replace('{id}', (string) $id, $path);
+
+        $queryParams = [];
+        $requestData = null;
+        return StreamResponse::fromJson($this->makeRequest('DELETE', $path, $queryParams, $requestData), GeneratedModels\UnbindIngressStreamKeyResponse::class);
+    }
+    /**
+     * Binds a stream key to a call, replacing any previous binding. Every connection streams into the bound call until the call ends or another call is bound. The stream key's user needs permission to join and publish in the call. The binding is read when an encoder connects, so streams already live stay in their call
+     *
+     * @param string $id
+     * @param GeneratedModels\BindIngressStreamKeyRequest $requestData
+     * @return StreamResponse<GeneratedModels\BindIngressStreamKeyResponse>
+     * @throws StreamException
+     */
+    public function bindIngressStreamKey(string $id, GeneratedModels\BindIngressStreamKeyRequest $requestData): StreamResponse {
+        $path = '/api/v2/video/ingress/stream_keys/{id}/binding';
+        $path = str_replace('{id}', (string) $id, $path);
+
+        $queryParams = [];
+        return StreamResponse::fromJson($this->makeRequest('PUT', $path, $queryParams, $requestData), GeneratedModels\BindIngressStreamKeyResponse::class);
+    }
+    /**
      * Determine authentication requirements for an inbound SIP call before sending a digest challenge
      *
      * @param GeneratedModels\ResolveSipAuthRequest $requestData
@@ -1295,14 +1368,16 @@ trait VideoTrait
         return StreamResponse::fromJson($this->makeRequest('POST', $path, $queryParams, $requestData), GeneratedModels\QueryAggregateCallStatsResponse::class);
     }
     /**
-     * Returns the app's per-broadcast daily digest bundle for one UTC day, with an explicit readiness status (ready, pending, failed, future_date, expired). Payload keys are only present when status is ready.
+     * Returns the app's per-broadcast daily digest bundle for one UTC day, with an explicit readiness status (ready, pending, failed, future_date, expired, not_enabled). Payload keys are only present when status is ready. view=summary drops the per-minute audience series (a 5-minute curve replaces it), view=rollup returns the day-level rollup only, and call_session_id limits the response to one broadcast.
      *
      * @param ?string $date
      * @param ?string $targetAppID
+     * @param ?string $view
+     * @param ?string $callSessionID
      * @return StreamResponse<GeneratedModels\GetDailyDigestResponse>
      * @throws StreamException
      */
-    public function getDailyDigest(?string $date = null, ?string $targetAppID = null): StreamResponse {
+    public function getDailyDigest(?string $date = null, ?string $targetAppID = null, ?string $view = null, ?string $callSessionID = null): StreamResponse {
         $path = '/api/v2/video/stats/daily_digest';
 
         $queryParams = [];
@@ -1311,6 +1386,12 @@ trait VideoTrait
         }
         if ($targetAppID !== null) {
             $queryParams['target_app_id'] = $targetAppID;
+        }
+        if ($view !== null) {
+            $queryParams['view'] = $view;
+        }
+        if ($callSessionID !== null) {
+            $queryParams['call_session_id'] = $callSessionID;
         }
         $requestData = null;
         return StreamResponse::fromJson($this->makeRequest('GET', $path, $queryParams, $requestData), GeneratedModels\GetDailyDigestResponse::class);
