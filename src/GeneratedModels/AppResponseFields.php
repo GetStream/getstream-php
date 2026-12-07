@@ -76,7 +76,8 @@ class AppResponseFields extends BaseModel
         public ?bool $moderationOnboardingComplete = null,
         public ?bool $moderationVideoCallModerationEnabled = null,
         public ?bool $moderationAudioCallModerationEnabled = null,
-        public ?bool $moderationKeyframeVideoEnabled = null,
+        /** @deprecated */
+        public ?bool $moderationKeyframeVideoEnabled = null, // The app's stored keyframe video moderation setting. Deprecated: no longer affects video moderation; keyframe runs wherever the shard has a keyframe worker, AWS Rekognition elsewhere
         public ?string $moderationS3ImageAccessRoleArn = null,
         public ?array $activityMetricsConfig = null,
         public ?bool $memberCustomOnMessagesEnabled = null,
