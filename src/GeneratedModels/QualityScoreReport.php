@@ -9,6 +9,7 @@ class QualityScoreReport extends BaseModel
         /** @var array<ReportByHistogramBucket>|null */
         #[ArrayOf(ReportByHistogramBucket::class)]
         public ?array $histogram = null,
+        public ?string $scheme = null,
     ) {
     }
 
