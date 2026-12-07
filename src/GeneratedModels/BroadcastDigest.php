@@ -12,11 +12,13 @@ class BroadcastDigest extends BaseModel
         public ?Audience $audience = null,
         public ?ViewerBehavior $viewers = null,
         public ?Quality $quality = null,
+        /** @deprecated */
         public ?PoorTail $poorTail = null,
         public ?Segments $segments = null,
         public ?Joins $joins = null,
         public ?Coverage $coverage = null,
         public ?ReceivedResolution $receivedResolution = null,
+        public ?UnstableTail $unstableTail = null,
     ) {
     }
 

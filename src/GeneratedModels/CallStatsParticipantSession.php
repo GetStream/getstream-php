@@ -29,6 +29,8 @@ class CallStatsParticipantSession extends BaseModel
         public ?int $freezesDurationMs = null,
         public ?string $os = null,
         public ?string $ingress = null,
+        public ?int $cqNetworkScore = null,
+        public ?array $cqAffectedBy = null,
     ) {
     }
 

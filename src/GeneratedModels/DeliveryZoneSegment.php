@@ -12,7 +12,9 @@ class DeliveryZoneSegment extends BaseModel
         public ?float $watchSharePct = null,
         public ?float $avgQualityScore = null,
         public ?float $p5QualityScore = null,
-        public ?float $poorPct = null,
+        /** @deprecated */
+        public ?float $poorPct = null, // Share of the bucket's scored connections under 70. Deprecated: Use unstable_pct, the same value.
+        public ?float $unstablePct = null, // Share of the bucket's scored connections under 70 (below grade B).
         public ?bool $outlier = null,
     ) {
     }

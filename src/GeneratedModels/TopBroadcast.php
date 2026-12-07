@@ -9,7 +9,9 @@ class TopBroadcast extends BaseModel
         public ?string $callCid = null,
         public ?int $peakConcurrentViewers = null,
         public ?float $hoursWatched = null,
-        public ?float $poorPct = null,
+        /** @deprecated */
+        public ?float $poorPct = null, // Share of the broadcast's scored connections under 70. Deprecated: Use unstable_pct, the same value.
+        public ?float $unstablePct = null, // Share of the broadcast's scored connections under 70 (below grade B).
     ) {
     }
 
