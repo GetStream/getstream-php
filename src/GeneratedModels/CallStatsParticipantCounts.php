@@ -21,6 +21,7 @@ class CallStatsParticipantCounts extends BaseModel
         public ?int $callEventCount = null,
         public ?int $minUserRating = null,
         public ?float $avgUserRating = null,
+        public ?string $cqGrade = null,
     ) {
     }
 

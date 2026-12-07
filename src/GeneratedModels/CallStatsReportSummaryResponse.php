@@ -11,6 +11,7 @@ class CallStatsReportSummaryResponse extends BaseModel
         public ?\DateTime $firstStatsTime = null,
         public ?string $callStatus = null,
         public ?int $qualityScore = null,
+        public ?string $qualityGrade = null,
         public ?int $minUserRating = null,
         public ?\DateTime $createdAt = null,
         public ?int $callDurationSeconds = null,
