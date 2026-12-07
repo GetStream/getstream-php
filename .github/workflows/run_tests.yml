@@ -16,7 +16,7 @@ permissions:
 jobs:
   test:
     name: 🧪 Test & lint (${{ matrix.php-version }})
-    runs-on: { group: github-public-amd64 }
+    runs-on: ubuntu-26.04
     timeout-minutes: 20
 
     strategy:
@@ -54,7 +54,7 @@ jobs:
   # resolves the newest Guzzle 8 and runs the same lint and unit lane against it.
   test-guzzle-8:
     name: 🧪 Test & lint (8.3, Guzzle 8)
-    runs-on: { group: github-public-amd64 }
+    runs-on: ubuntu-26.04
     timeout-minutes: 20
 
     steps:
