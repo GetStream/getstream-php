@@ -60,7 +60,7 @@ class JWTGenerator
      * Generate a user token for client-side authentication.
      *
      * @param string   $userId     The user ID
-     * @param array    $claims     Additional claims to include
+     * @param array    $claims     Additional claims to include. They cannot override the user ID.
      * @param int|null $expiration Token expiration in seconds (null for no expiration)
      *
      * @return string JWT token
@@ -73,14 +73,17 @@ class JWTGenerator
 
         $now = time();
 
-        $payload = array_merge([
-            'user_id' => $userId,
-            'iat' => $now,
-        ], $claims);
+        $payload = $claims;
+        $payload['iat'] ??= $now;
 
         if ($expiration !== null) {
+            unset($payload['exp']);
             $payload['exp'] = $now + $expiration;
         }
+
+        // user_id is always the last key.
+        unset($payload['user_id']);
+        $payload['user_id'] = $userId;
 
         return $this->encode($payload);
     }
