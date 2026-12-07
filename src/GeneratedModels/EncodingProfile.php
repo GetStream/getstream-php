@@ -21,6 +21,7 @@ class EncodingProfile extends BaseModel
         public ?int $avgSendKbps = null,
         public ?array $qualityLimitationSamples = null,
         public ?array $qualityLimitationDurationsS = null,
+        public ?string $video = null,
     ) {
     }
 

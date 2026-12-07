@@ -22,6 +22,9 @@ class CallStatsParticipantCounts extends BaseModel
         public ?int $minUserRating = null,
         public ?float $avgUserRating = null,
         public ?string $cqGrade = null,
+        public ?int $cqNetworkScore = null,
+        public ?array $cqAffectedBy = null,
+        public ?int $cqStablePct = null,
     ) {
     }
 
