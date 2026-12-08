@@ -101,9 +101,6 @@ class ModerationIntegrationTest extends TestCase
         ));
     }
 
-    /**
-     * @throws StreamException
-     */
     public static function tearDownAfterClass(): void
     {
         if (self::$sharedClient !== null) {
@@ -112,6 +109,9 @@ class ModerationIntegrationTest extends TestCase
         parent::tearDownAfterClass();
     }
 
+    /**
+     * @throws StreamException
+     */
     protected function setUp(): void
     {
         $this->client = self::$sharedClient;
