@@ -1,6 +1,7 @@
 {
     "name": "getstream/getstream-php",
-    "description": "PHP SDK for GetStream API",
+    "description": "Official PHP server-side SDK for Stream Chat, Video, Activity Feeds and Moderation (content moderation, trust and safety)",
+    "keywords": ["getstream", "stream", "chat", "video", "feeds", "activity-feeds", "moderation", "content-moderation", "trust-and-safety", "api", "sdk"],
     "version": "13.2.0",
     "type": "library",
     "license": "MIT",

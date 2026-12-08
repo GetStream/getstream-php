@@ -1,6 +1,6 @@
 # GetStream PHP SDK
 
-A PHP SDK for the GetStream API.
+The official PHP server-side SDK for Stream Chat, Video, Activity Feeds and Moderation.
 
 ## Installation
 
@@ -208,6 +208,33 @@ echo "Activity ID: " . $createdActivity->id;
 // Or access HTTP metadata
 echo "Status: " . $response->getStatusCode();
 ```
+
+### Moderate content
+
+Stream Moderation is a standalone product: it checks content from any app, such as posts, comments, profiles or reviews, and does not need Stream Chat. Send the content with your own `entityType` and the key of a [policy](https://getstream.io/moderation/docs/php/configuration/policies/) you created in the dashboard:
+
+```php
+use GetStream\ClientBuilder;
+use GetStream\GeneratedModels\CheckRequest;
+use GetStream\GeneratedModels\ModerationPayload;
+
+$moderationClient = ClientBuilder::fromEnv()->buildModerationClient();
+
+$response = $moderationClient->check(new CheckRequest(
+    entityType: 'forum:post', // your own content type
+    entityID: 'post-123',
+    entityCreatorID: 'user-42',
+    configKey: 'custom:my-policy',
+    moderationPayload: new ModerationPayload(texts: ['I will hurt you, you idiot']),
+));
+
+// "keep", "flag" (needs review) or "remove"
+if ($response->getData()->recommendedAction !== 'keep') {
+    // hide or hold the post; it is also in the review queue on the dashboard
+}
+```
+
+See the [Moderation getting started guide](https://getstream.io/moderation/docs/php/) and the [Check API docs](https://getstream.io/moderation/docs/php/content-moderation/check/).
 
 ## Method arguments
 
