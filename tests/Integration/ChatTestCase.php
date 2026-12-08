@@ -1412,7 +1412,7 @@ abstract class ChatTestCase extends TestCase
      *
      * @param string[] $userIDs
      */
-    private static function deleteUsersHardWithRetry(Client $client, array $userIDs): void
+    public static function deleteUsersHardWithRetry(Client $client, array $userIDs): void
     {
         // Jitter 0-4s to spread concurrent teardown calls from parallel workers
         usleep(random_int(0, 4000000));
