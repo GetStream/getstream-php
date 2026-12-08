@@ -101,6 +101,14 @@ class ModerationIntegrationTest extends TestCase
         ));
     }
 
+    public static function tearDownAfterClass(): void
+    {
+        if (self::$sharedClient !== null) {
+            ChatTestCase::deleteUsersHardWithRetry(self::$sharedClient, [self::$sharedUserId, self::$sharedUserId2, self::$sharedModeratorUserId, self::$sharedReporterUserId]);
+        }
+        parent::tearDownAfterClass();
+    }
+
     /**
      * @throws StreamException
      */
