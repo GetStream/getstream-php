@@ -36,6 +36,7 @@ class EventHook extends BaseModel
         public ?bool $sqsEventBasedMessageGroupIDEnabled = null,
         public ?bool $gcpPubsubEventBasedOrderingKeyEnabled = null,
         public ?WebhookFailoverConfig $failoverConfig = null,
+        public ?array $channelTypes = null,
         public ?\DateTime $createdAt = null,
         public ?\DateTime $updatedAt = null,
     ) {
