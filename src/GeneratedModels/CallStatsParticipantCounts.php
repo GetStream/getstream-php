@@ -25,6 +25,8 @@ class CallStatsParticipantCounts extends BaseModel
         public ?int $cqNetworkScore = null,
         public ?array $cqAffectedBy = null,
         public ?int $cqStablePct = null,
+        public ?int $usersFailedToJoin = null,
+        public ?int $failedJoinAttempts = null,
     ) {
     }
 
