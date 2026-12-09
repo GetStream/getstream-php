@@ -327,10 +327,11 @@ trait FeedsTrait
      * @param string $id
      * @param ?bool $hardDelete
      * @param ?bool $deleteNotificationActivity
+     * @param ?string $userID
      * @return StreamResponse<GeneratedModels\DeleteActivityResponse>
      * @throws StreamException
      */
-    public function deleteActivity(string $id, ?bool $hardDelete = null, ?bool $deleteNotificationActivity = null): StreamResponse {
+    public function deleteActivity(string $id, ?bool $hardDelete = null, ?bool $deleteNotificationActivity = null, ?string $userID = null): StreamResponse {
         $path = '/api/v2/feeds/activities/{id}';
         $path = str_replace('{id}', (string) $id, $path);
 
@@ -340,6 +341,9 @@ trait FeedsTrait
         }
         if ($deleteNotificationActivity !== null) {
             $queryParams['delete_notification_activity'] = $deleteNotificationActivity;
+        }
+        if ($userID !== null) {
+            $queryParams['user_id'] = $userID;
         }
         $requestData = null;
         return StreamResponse::fromJson($this->makeRequest('DELETE', $path, $queryParams, $requestData), GeneratedModels\DeleteActivityResponse::class);
@@ -436,7 +440,7 @@ trait FeedsTrait
         return StreamResponse::fromJson($this->makeRequest('PUT', $path, $queryParams, $requestData), GeneratedModels\UpdateActivityResponse::class);
     }
     /**
-     * Restores a soft-deleted, moderation-removed, or shadow-blocked activity by its ID. Deleted activities can be restored by the owner (client-side). Moderation-blocked activities can only be restored server-side.
+     * Restores a soft-deleted, moderation-removed, or shadow-blocked activity by its ID. Client-side, a soft-deleted activity can be restored only by the user who deleted it (for a server-side delete, the user_id it was made for); activities deleted before deleters were recorded can be restored by their author. Moderation-blocked activities can only be restored server-side.
      *
      * @param string $id
      * @param ?GeneratedModels\RestoreActivityRequest $requestData
@@ -821,10 +825,11 @@ trait FeedsTrait
      * @param string $id
      * @param ?bool $hardDelete
      * @param ?bool $deleteNotificationActivity
+     * @param ?string $userID
      * @return StreamResponse<GeneratedModels\DeleteCommentResponse>
      * @throws StreamException
      */
-    public function deleteComment(string $id, ?bool $hardDelete = null, ?bool $deleteNotificationActivity = null): StreamResponse {
+    public function deleteComment(string $id, ?bool $hardDelete = null, ?bool $deleteNotificationActivity = null, ?string $userID = null): StreamResponse {
         $path = '/api/v2/feeds/comments/{id}';
         $path = str_replace('{id}', (string) $id, $path);
 
@@ -834,6 +839,9 @@ trait FeedsTrait
         }
         if ($deleteNotificationActivity !== null) {
             $queryParams['delete_notification_activity'] = $deleteNotificationActivity;
+        }
+        if ($userID !== null) {
+            $queryParams['user_id'] = $userID;
         }
         $requestData = null;
         return StreamResponse::fromJson($this->makeRequest('DELETE', $path, $queryParams, $requestData), GeneratedModels\DeleteCommentResponse::class);
@@ -1028,7 +1036,7 @@ trait FeedsTrait
         return StreamResponse::fromJson($this->makeRequest('GET', $path, $queryParams, $requestData), GeneratedModels\GetCommentRepliesResponse::class);
     }
     /**
-     * Restores a soft-deleted, moderation-removed, or shadow-blocked comment by its ID. Deleted comments can be restored client-side; that undeletes the comment and its descendants without undoing moderation on replies. Moderation-blocked comments can only be restored server-side, which also clears moderation on descendants.
+     * Restores a soft-deleted, moderation-removed, or shadow-blocked comment by its ID. Client-side, a soft-deleted comment can be restored only by the user who deleted it (for a server-side delete, the user_id it was made for); comments deleted before deleters were recorded can be restored by their author. A client-side restore undeletes the comment and the descendants removed by the same delete, without undoing moderation on replies. Moderation-blocked comments can only be restored server-side, which also clears moderation on descendants.
      *
      * @param string $id
      * @param ?GeneratedModels\RestoreCommentRequest $requestData
