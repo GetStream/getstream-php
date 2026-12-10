@@ -14,6 +14,9 @@ class ImportV2TaskItem extends BaseModel
         public ?object $result = null,
         public ?\DateTime $createdAt = null,
         public ?\DateTime $updatedAt = null,
+        /** @var array<ImportV2FileValidationErrors>|null */
+        #[ArrayOf(ImportV2FileValidationErrors::class)]
+        public ?array $validationErrors = null,
     ) {
     }
 
