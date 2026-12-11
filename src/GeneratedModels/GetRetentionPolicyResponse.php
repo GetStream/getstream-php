@@ -15,6 +15,9 @@ class GetRetentionPolicyResponse extends BaseModel
         /** @var array<ChannelTypeRuleResponse>|null */
         #[ArrayOf(ChannelTypeRuleResponse::class)]
         public ?array $channelTypeRules = null,
+        /** @var array<ChannelTypeRuleResponse>|null */
+        #[ArrayOf(ChannelTypeRuleResponse::class)]
+        public ?array $oldMessagesChannelTypeRules = null,
         public ?string $duration = null, // Duration of the request in milliseconds
     ) {
     }

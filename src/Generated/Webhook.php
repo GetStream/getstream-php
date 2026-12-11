@@ -168,6 +168,7 @@ use GetStream\GeneratedModels\ReminderCreatedEvent;
 use GetStream\GeneratedModels\ReminderDeletedEvent;
 use GetStream\GeneratedModels\ReminderNotificationEvent;
 use GetStream\GeneratedModels\ReminderUpdatedEvent;
+use GetStream\GeneratedModels\RetentionChannelsDeletedEvent;
 use GetStream\GeneratedModels\ReviewQueueItemNewEvent;
 use GetStream\GeneratedModels\ReviewQueueItemUpdatedEvent;
 use GetStream\GeneratedModels\ScheduledActivityFailedEvent;
@@ -389,6 +390,7 @@ class Webhook
     public const EVENT_TYPE_REMINDER_CREATED = 'reminder.created';
     public const EVENT_TYPE_REMINDER_DELETED = 'reminder.deleted';
     public const EVENT_TYPE_REMINDER_UPDATED = 'reminder.updated';
+    public const EVENT_TYPE_RETENTION_CHANNELS_DELETED = 'retention.channels.deleted';
     public const EVENT_TYPE_REVIEW_QUEUE_ITEM_NEW = 'review_queue_item.new';
     public const EVENT_TYPE_REVIEW_QUEUE_ITEM_UPDATED = 'review_queue_item.updated';
     public const EVENT_TYPE_SCHEDULED_MESSAGE_FAILED = 'scheduled_message.failed';
@@ -655,6 +657,7 @@ class Webhook
             'reminder.created' => ReminderCreatedEvent::class,
             'reminder.deleted' => ReminderDeletedEvent::class,
             'reminder.updated' => ReminderUpdatedEvent::class,
+            'retention.channels.deleted' => RetentionChannelsDeletedEvent::class,
             'review_queue_item.new' => ReviewQueueItemNewEvent::class,
             'review_queue_item.updated' => ReviewQueueItemUpdatedEvent::class,
             'scheduled_message.failed' => ScheduledMessageFailedEvent::class,
