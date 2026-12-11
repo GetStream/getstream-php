@@ -243,3 +243,46 @@ jobs:
             echo "$body"
             exit 1
           fi
+
+  # A CycloneDX SBOM of the package's runtime dependencies on the GitHub Release, so a
+  # compromised dependency can be traced to the releases that carry it. A pilot: it runs
+  # after the tag and the release exist and can neither hold up nor fail a release.
+  sbom:
+    name: 📋 Attach the SBOM
+    needs: release
+    if: needs.release.outputs.release_created == 'true'
+    continue-on-error: true
+    runs-on: { group: github-public-amd64 }
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: refs/tags/${{ needs.release.outputs.tag_name }}
+          persist-credentials: false
+
+      # cyclonedx-php-composer 7 needs PHP 8.3.
+      - name: Setup PHP
+        uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+        with:
+          php-version: '8.3'
+          tools: composer:v2
+          coverage: none
+
+      # Read from composer.lock, without installing the project's packages. --omit=dev
+      # leaves out require-dev.
+      - name: Generate the SBOM
+        env:
+          TAG: ${{ needs.release.outputs.tag_name }}
+        run: |
+          composer global config --no-interaction allow-plugins.cyclonedx/cyclonedx-php-composer true
+          composer global require --no-interaction --no-progress cyclonedx/cyclonedx-php-composer:7.0.0
+          composer CycloneDX:make-sbom --omit=dev --spec-version=1.6 --output-format=JSON \
+            --mc-version="${TAG#v}" --output-file="${RUNNER_TEMP}/getstream-php-${TAG#v}.cdx.json" composer.json
+
+      - name: Attach the SBOM to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.release.outputs.tag_name }}
+        run: gh release upload "$TAG" "${RUNNER_TEMP}/getstream-php-${TAG#v}.cdx.json" --repo "$GITHUB_REPOSITORY" --clobber
