@@ -259,6 +259,7 @@ class WebhookTest extends TestCase
             'reminder.created' => ['reminder.created', 'ReminderCreatedEvent'],
             'reminder.deleted' => ['reminder.deleted', 'ReminderDeletedEvent'],
             'reminder.updated' => ['reminder.updated', 'ReminderUpdatedEvent'],
+            'retention.channels.deleted' => ['retention.channels.deleted', 'RetentionChannelsDeletedEvent'],
             'review_queue_item.new' => ['review_queue_item.new', 'ReviewQueueItemNewEvent'],
             'review_queue_item.updated' => ['review_queue_item.updated', 'ReviewQueueItemUpdatedEvent'],
             'scheduled_message.failed' => ['scheduled_message.failed', 'ScheduledMessageFailedEvent'],

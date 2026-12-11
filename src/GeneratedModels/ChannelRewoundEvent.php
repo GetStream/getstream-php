@@ -23,6 +23,9 @@ class ChannelRewoundEvent extends BaseModel
         public ?ChannelResponse $channel = null, // Represents channel in chat
         public ?UserResponseCommonFields $user = null,
         public ?ChannelRewindResponse $rewind = null, // A rewind of an agent channel
+        /** @var array<HiddenRangeResponse>|null */
+        #[ArrayOf(HiddenRangeResponse::class)]
+        public ?array $hiddenRanges = null, // The channel's merged hidden created_at ranges after the rewind, every earlier rewind's included, sorted by `from`, at most 100. `to` is always hidden, `from` only when `from_inclusive` is true. Ranges only grow and events can arrive out of order, so union them with the ranges already held
     ) {
     }
 

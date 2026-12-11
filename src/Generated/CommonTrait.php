@@ -358,6 +358,20 @@ trait CommonTrait
         return StreamResponse::fromJson($this->makeRequest('POST', $path, $queryParams, $requestData), GeneratedModels\CreateGuestResponse::class);
     }
     /**
+     * Renews a guest access token (accepted up to 7 days past expiry when sent in the JSON `token` body field) for the same guest user id
+     *
+     * @param ?GeneratedModels\RefreshGuestRequest $requestData
+     * @return StreamResponse<GeneratedModels\CreateGuestResponse>
+     * @throws StreamException
+     */
+    public function refreshGuest(?GeneratedModels\RefreshGuestRequest $requestData = null): StreamResponse {
+        $path = '/api/v2/guest/refresh';
+
+        $queryParams = [];
+        $requestData ??= new GeneratedModels\RefreshGuestRequest();
+        return StreamResponse::fromJson($this->makeRequest('POST', $path, $queryParams, $requestData), GeneratedModels\CreateGuestResponse::class);
+    }
+    /**
      *
      * @param ?array $product
      * @return StreamResponse<GeneratedModels\GetHookEventsResponse>
