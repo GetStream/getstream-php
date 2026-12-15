@@ -240,6 +240,7 @@ class WebhookTest extends TestCase
             'moderation.flagged' => ['moderation.flagged', 'ModerationFlaggedEvent'],
             'moderation.image_analysis.complete' => ['moderation.image_analysis.complete', 'ModerationImageAnalysisCompleteEvent'],
             'moderation.mark_reviewed' => ['moderation.mark_reviewed', 'ModerationMarkReviewedEvent'],
+            'moderation.nora_insight' => ['moderation.nora_insight', 'NoraInsightEvent'],
             'moderation.text_analysis.complete' => ['moderation.text_analysis.complete', 'ModerationTextAnalysisCompleteEvent'],
             'moderation_check.completed' => ['moderation_check.completed', 'ModerationCheckCompletedEvent'],
             'moderation_rule.triggered' => ['moderation_rule.triggered', 'ModerationRulesTriggeredEvent'],
