@@ -10,6 +10,7 @@ class HLSSettings extends BaseModel
         public ?bool $enabled = null,
         public ?array $qualityTracks = null,
         public ?LayoutSettings $layout = null,
+        public ?bool $followRecording = null,
     ) {
     }
 

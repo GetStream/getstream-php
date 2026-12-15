@@ -1155,10 +1155,11 @@ trait ChatTrait
      * @param ?bool $hard
      * @param ?string $deletedBy
      * @param ?bool $deleteForMe
+     * @param ?bool $unlessRead
      * @return StreamResponse<GeneratedModels\DeleteMessageResponse>
      * @throws StreamException
      */
-    public function deleteMessage(string $id, ?bool $hard = null, ?string $deletedBy = null, ?bool $deleteForMe = null): StreamResponse {
+    public function deleteMessage(string $id, ?bool $hard = null, ?string $deletedBy = null, ?bool $deleteForMe = null, ?bool $unlessRead = null): StreamResponse {
         $path = '/api/v2/chat/messages/{id}';
         $path = str_replace('{id}', (string) $id, $path);
 
@@ -1171,6 +1172,9 @@ trait ChatTrait
         }
         if ($deleteForMe !== null) {
             $queryParams['delete_for_me'] = $deleteForMe;
+        }
+        if ($unlessRead !== null) {
+            $queryParams['unless_read'] = $unlessRead;
         }
         $requestData = null;
         return StreamResponse::fromJson($this->makeRequest('DELETE', $path, $queryParams, $requestData), GeneratedModels\DeleteMessageResponse::class);
