@@ -319,13 +319,9 @@ Releases are driven by [release-please](https://github.com/googleapis/release-pl
 - Its runs are created held at `action_required` until someone clicks **Approve and
   run**, because release-please opens the PR with `GITHUB_TOKEN`. The unit lane then
   reports `skipped` and `🧪 Tests` goes green without running a test. The skip only applies while the diff is nothing but what release-please writes, down to the version line in each version file, so a code or dependency change pushed onto a Release PR by hand runs the unit lane like any other PR.
-- Merging the Release PR starts a release run that waits for a reviewer of the `release` environment to approve it. It then creates the tag and the GitHub Release on that merge commit and announces the tag to Packagist, with no further test run: the Release PR adds only the version bump and changelog to an already-tested `master`. A hotfix release from `N.x` runs the unit lane first, since its commits were pushed without a PR. A tag and a GitHub Release cannot be withdrawn.
+- Merging the Release PR starts a release run that waits for a reviewer of the `release` environment to approve it. It then creates the tag and the GitHub Release on that merge commit, with no further test run: the Release PR adds only the version bump and changelog to an already-tested `master`. A hotfix release from `N.x` runs the unit lane first, since its commits were pushed without a PR. A tag and a GitHub Release cannot be withdrawn.
 
-Packagist reads the tags itself, so the announce step only asks it to look now rather
-than on its own schedule. If it fails or the credentials are unset, the release still
-lands and Packagist catches up. To prompt it by hand, dispatch `Release` with
-`resync_packagist` checked; the API takes a repository rather than a tag, so it recrawls
-everything it can see.
+Packagist picks up each new tag through the repository's GitHub webhook. If a version is missing there, a package maintainer can click **Update** on the [package page](https://packagist.org/packages/getstream/getstream-php).
 
 To force a specific version, type `Release-As: X.Y.Z` in the commit message box of the
 squash dialog when merging a PR; the PR description is not copied there. To hotfix while
