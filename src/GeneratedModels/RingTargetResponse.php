@@ -15,6 +15,7 @@ class RingTargetResponse extends BaseModel
         /** @var array<RingDeliveryResponse>|null */
         #[ArrayOf(RingDeliveryResponse::class)]
         public ?array $deliveries = null, // The dispatches of this ring to the target's devices
+        public ?\DateTime $joinedAt = null, // When the target first joined the call naming this ring as its ring_id; empty when no join named it
     ) {
     }
 
