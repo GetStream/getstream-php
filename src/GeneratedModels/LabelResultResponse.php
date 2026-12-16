@@ -22,6 +22,7 @@ class LabelResultResponse extends BaseModel
         public ?string $severity = null, // Severity level
         public ?string $contentID = null, // Customer-supplied identifier for the moderated content
         public ?string $userID = null, // Customer-supplied user identifier for the content author
+        public ?LabelResultAgentReviewResponse $agentReview = null,
     ) {
     }
 

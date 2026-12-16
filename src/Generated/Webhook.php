@@ -25,6 +25,7 @@ use GetStream\GeneratedModels\AsyncExportChannelsEvent;
 use GetStream\GeneratedModels\AsyncExportErrorEvent;
 use GetStream\GeneratedModels\AsyncExportFeedsSuccessEvent;
 use GetStream\GeneratedModels\AsyncExportLabelResultsEvent;
+use GetStream\GeneratedModels\AsyncExportMessagesSuccessEvent;
 use GetStream\GeneratedModels\AsyncExportModerationLogsEvent;
 use GetStream\GeneratedModels\AsyncExportReviewQueueEvent;
 use GetStream\GeneratedModels\AsyncExportUsersEvent;
@@ -149,6 +150,7 @@ use GetStream\GeneratedModels\ModerationImageAnalysisCompleteEvent;
 use GetStream\GeneratedModels\ModerationMarkReviewedEvent;
 use GetStream\GeneratedModels\ModerationRulesTriggeredEvent;
 use GetStream\GeneratedModels\ModerationTextAnalysisCompleteEvent;
+use GetStream\GeneratedModels\NoraInsightEvent;
 use GetStream\GeneratedModels\NotificationFeedUpdatedEvent;
 use GetStream\GeneratedModels\NotificationMarkUnreadEvent;
 use GetStream\GeneratedModels\NotificationThreadMessageNewEvent;
@@ -298,6 +300,8 @@ class Webhook
     public const EVENT_TYPE_EXPORT_CHANNELS_SUCCESS = 'export.channels.success';
     public const EVENT_TYPE_EXPORT_LABEL_RESULTS_ERROR = 'export.label_results.error';
     public const EVENT_TYPE_EXPORT_LABEL_RESULTS_SUCCESS = 'export.label_results.success';
+    public const EVENT_TYPE_EXPORT_MESSAGES_ERROR = 'export.messages.error';
+    public const EVENT_TYPE_EXPORT_MESSAGES_SUCCESS = 'export.messages.success';
     public const EVENT_TYPE_EXPORT_MODERATION_LOGS_ERROR = 'export.moderation_logs.error';
     public const EVENT_TYPE_EXPORT_MODERATION_LOGS_SUCCESS = 'export.moderation_logs.success';
     public const EVENT_TYPE_EXPORT_REVIEW_QUEUE_ERROR = 'export.review_queue.error';
@@ -371,6 +375,7 @@ class Webhook
     public const EVENT_TYPE_MODERATION_FLAGGED = 'moderation.flagged';
     public const EVENT_TYPE_MODERATION_IMAGE_ANALYSIS_COMPLETE = 'moderation.image_analysis.complete';
     public const EVENT_TYPE_MODERATION_MARK_REVIEWED = 'moderation.mark_reviewed';
+    public const EVENT_TYPE_MODERATION_NORA_INSIGHT = 'moderation.nora_insight';
     public const EVENT_TYPE_MODERATION_TEXT_ANALYSIS_COMPLETE = 'moderation.text_analysis.complete';
     public const EVENT_TYPE_MODERATION_CHECK_COMPLETED = 'moderation_check.completed';
     public const EVENT_TYPE_MODERATION_RULE_TRIGGERED = 'moderation_rule.triggered';
@@ -565,6 +570,8 @@ class Webhook
             'export.channels.success' => AsyncExportChannelsEvent::class,
             'export.label_results.error' => AsyncExportErrorEvent::class,
             'export.label_results.success' => AsyncExportLabelResultsEvent::class,
+            'export.messages.error' => AsyncExportErrorEvent::class,
+            'export.messages.success' => AsyncExportMessagesSuccessEvent::class,
             'export.moderation_logs.error' => AsyncExportErrorEvent::class,
             'export.moderation_logs.success' => AsyncExportModerationLogsEvent::class,
             'export.review_queue.error' => AsyncExportErrorEvent::class,
@@ -638,6 +645,7 @@ class Webhook
             'moderation.flagged' => ModerationFlaggedEvent::class,
             'moderation.image_analysis.complete' => ModerationImageAnalysisCompleteEvent::class,
             'moderation.mark_reviewed' => ModerationMarkReviewedEvent::class,
+            'moderation.nora_insight' => NoraInsightEvent::class,
             'moderation.text_analysis.complete' => ModerationTextAnalysisCompleteEvent::class,
             'moderation_check.completed' => ModerationCheckCompletedEvent::class,
             'moderation_rule.triggered' => ModerationRulesTriggeredEvent::class,

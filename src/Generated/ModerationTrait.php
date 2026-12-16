@@ -666,6 +666,64 @@ trait ModerationTrait
         return StreamResponse::fromJson($this->makeRequest('POST', $path, $queryParams, $requestData), GeneratedModels\MuteResponse::class);
     }
     /**
+     * List Nora's insight cards for this app, newest created first. Filter with kind or kinds. available_kinds is every insight type the app can filter to, apart from user findings
+     *
+     * @param ?GeneratedModels\QueryNoraInsightsRequest $requestData
+     * @return StreamResponse<GeneratedModels\QueryNoraInsightsResponse>
+     * @throws StreamException
+     */
+    public function queryNoraInsights(?GeneratedModels\QueryNoraInsightsRequest $requestData = null): StreamResponse {
+        $path = '/api/v2/moderation/nora/insights';
+
+        $queryParams = [];
+        $requestData ??= new GeneratedModels\QueryNoraInsightsRequest();
+        return StreamResponse::fromJson($this->makeRequest('POST', $path, $queryParams, $requestData), GeneratedModels\QueryNoraInsightsResponse::class);
+    }
+    /**
+     * Dismiss up to 100 open Nora insight cards. Cards that are missing, already closed, or of a kind this app cannot see are left as they are
+     *
+     * @param GeneratedModels\BulkDismissNoraInsightsRequest $requestData
+     * @return StreamResponse<GeneratedModels\BulkDismissNoraInsightsResponse>
+     * @throws StreamException
+     */
+    public function bulkDismissNoraInsights(GeneratedModels\BulkDismissNoraInsightsRequest $requestData): StreamResponse {
+        $path = '/api/v2/moderation/nora/insights/dismiss';
+
+        $queryParams = [];
+        return StreamResponse::fromJson($this->makeRequest('POST', $path, $queryParams, $requestData), GeneratedModels\BulkDismissNoraInsightsResponse::class);
+    }
+    /**
+     * Mark one of Nora's insight cards as done. It reopens only when new evidence after this crosses the bar again
+     *
+     * @param string $id
+     * @return StreamResponse<GeneratedModels\NoraInsightCardResponse>
+     * @throws StreamException
+     */
+    public function markNoraInsightApplied(string $id): StreamResponse {
+        $path = '/api/v2/moderation/nora/insights/{id}/applied';
+        $path = str_replace('{id}', (string) $id, $path);
+
+        $queryParams = [];
+        $requestData = null;
+        return StreamResponse::fromJson($this->makeRequest('POST', $path, $queryParams, $requestData), GeneratedModels\NoraInsightCardResponse::class);
+    }
+    /**
+     * Dismiss one of Nora's insight cards. A dismissed card reopens only at twice its evidence, and never with never_again
+     *
+     * @param string $id
+     * @param ?GeneratedModels\DismissNoraInsightRequest $requestData
+     * @return StreamResponse<GeneratedModels\NoraInsightCardResponse>
+     * @throws StreamException
+     */
+    public function dismissNoraInsight(string $id, ?GeneratedModels\DismissNoraInsightRequest $requestData = null): StreamResponse {
+        $path = '/api/v2/moderation/nora/insights/{id}/dismiss';
+        $path = str_replace('{id}', (string) $id, $path);
+
+        $queryParams = [];
+        $requestData ??= new GeneratedModels\DismissNoraInsightRequest();
+        return StreamResponse::fromJson($this->makeRequest('POST', $path, $queryParams, $requestData), GeneratedModels\NoraInsightCardResponse::class);
+    }
+    /**
      *
      * @param string $id
      * @return StreamResponse<GeneratedModels\PolicyTestRunResponse>
