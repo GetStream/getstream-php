@@ -41,6 +41,7 @@ class OwnCapability
     public const STOP_RAW_RECORD_CALL = 'stop-raw-record-call';
     public const STOP_RECORD_CALL = 'stop-record-call';
     public const STOP_TRANSCRIPTION_CALL = 'stop-transcription-call';
+    public const TRANSCODE_CALL = 'transcode-call';
     public const UPDATE_CALL = 'update-call';
     public const UPDATE_CALL_MEMBER = 'update-call-member';
     public const UPDATE_CALL_PERMISSIONS = 'update-call-permissions';

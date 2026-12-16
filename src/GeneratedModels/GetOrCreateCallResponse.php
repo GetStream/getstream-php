@@ -13,6 +13,7 @@ class GetOrCreateCallResponse extends BaseModel
         public ?array $ownCapabilities = null,
         public ?bool $created = null,
         public ?string $duration = null,
+        public ?string $ringID = null, // The ring this request sent, when it had ring: true and a ring went out. Send it back as ring_id on join, accept and reject
     ) {
     }
 

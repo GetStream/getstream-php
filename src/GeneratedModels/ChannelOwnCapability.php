@@ -21,6 +21,7 @@ class ChannelOwnCapability
     public const FREEZE_CHANNEL = 'freeze-channel';
     public const JOIN_CHANNEL = 'join-channel';
     public const LEAVE_CHANNEL = 'leave-channel';
+    public const MARK_READ = 'mark-read';
     public const MUTE_CHANNEL = 'mute-channel';
     public const NOTIFY_CHANNEL = 'notify-channel';
     public const NOTIFY_GROUP = 'notify-group';
