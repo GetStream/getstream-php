@@ -11,6 +11,8 @@ class QueryChannelsResponse extends BaseModel
         public ?array $channels = null, // List of channels
         public ?ParsedPredefinedFilterResponse $predefinedFilter = null,
         public ?string $duration = null, // Duration of the request in milliseconds
+        public ?string $next = null, // Cursor for the following page; absent on the last page. Only for cursor-paginated requests
+        public ?string $prev = null, // Cursor for the preceding page; absent on the first page. Only for cursor-paginated requests
     ) {
     }
 

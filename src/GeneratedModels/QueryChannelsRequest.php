@@ -22,6 +22,9 @@ class QueryChannelsRequest extends BaseModel
         public ?bool $includeActiveMemberCount = null, // Whether to include active_member_count for each channel
         public ?string $userID = null,
         public ?UserRequest $user = null, // User request object
+        public ?string $pagination = null, // Set to "cursor" to page with keyset cursors (next and prev) instead of offset. Passing next or prev implies it. Cannot be combined with offset
+        public ?string $next = null, // Cursor returned as next by a previous cursor-paginated response; fetches the following page. Cannot be combined with prev or offset
+        public ?string $prev = null, // Cursor returned as prev by a previous cursor-paginated response; fetches the preceding page. Cannot be combined with next or offset
     ) {
     }
 
