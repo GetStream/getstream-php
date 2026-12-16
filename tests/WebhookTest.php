@@ -167,6 +167,8 @@ class WebhookTest extends TestCase
             'export.channels.success' => ['export.channels.success', 'AsyncExportChannelsEvent'],
             'export.label_results.error' => ['export.label_results.error', 'AsyncExportErrorEvent'],
             'export.label_results.success' => ['export.label_results.success', 'AsyncExportLabelResultsEvent'],
+            'export.messages.error' => ['export.messages.error', 'AsyncExportErrorEvent'],
+            'export.messages.success' => ['export.messages.success', 'AsyncExportMessagesSuccessEvent'],
             'export.moderation_logs.error' => ['export.moderation_logs.error', 'AsyncExportErrorEvent'],
             'export.moderation_logs.success' => ['export.moderation_logs.success', 'AsyncExportModerationLogsEvent'],
             'export.review_queue.error' => ['export.review_queue.error', 'AsyncExportErrorEvent'],
