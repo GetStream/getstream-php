@@ -29,20 +29,29 @@ Packagist's automatic hook sync cannot create the webhook for this repository, s
 
 GitHub's ping delivery should get a `202` from Packagist.
 
+### 4. Set Up the Backup Announce
+
+The release workflow's "Announce to Packagist" job asks Packagist to recrawl after each release, in case the webhook stops working. Set it up with a different maintainer than the webhook's, so one account change can't stop both:
+
+1. Set the repository variable `PACKAGIST_USERNAME` to that maintainer's Packagist username
+2. Add the repository secret `PACKAGIST_TOKEN` with that maintainer's Safe API token
+
+Each announce shows the package as "Legacy Auto-Update, Needs Attention" on Packagist until the next webhook delivery. That label is harmless.
+
 ## How It Works
 
 Releases are driven by [release-please](https://github.com/googleapis/release-please).
 The Releases section of `README.md` is the reference; the short version is that merging
 a PR with a conventional title updates a bot-authored Release PR, and merging that
 Release PR, once a reviewer of the `release` environment approves the release run,
-creates the tag and the GitHub Release. The webhook then tells Packagist about the new tag.
+creates the tag and the GitHub Release. The webhook then tells Packagist about the new tag, and the announce job asks it again.
 
-If a version is missing on Packagist, a package maintainer can click **Update** on the [package page](https://packagist.org/packages/getstream/getstream-php).
+If a version is missing on Packagist, a package maintainer can click **Update** on the [package page](https://packagist.org/packages/getstream/getstream-php), or dispatch `Release` with `resync_packagist` checked.
 
 ## Troubleshooting
 
 1. **"Package not found"**: Ensure the package is submitted to Packagist first
-2. **New tag missing on Packagist**: Check the webhook's recent deliveries in the repository settings
+2. **New tag missing on Packagist**: Check the webhook's recent deliveries in the repository settings. A `403` means the webhook maintainer's account or Safe API token changed: recreate the webhook with an active maintainer's username and token
 3. **"Tests failing"**: Check that all tests pass before creating a release
 4. **"Version already exists"**: Use a new version number
 
@@ -56,4 +65,5 @@ If a version is missing on Packagist, a package maintainer can click **Update** 
 
 - Never commit API tokens to the repository
 - Use GitHub Secrets for all sensitive data
+- Rotate the Packagist tokens when a maintainer leaves, and update the webhook secret and `PACKAGIST_TOKEN` to match
 - Monitor the Actions logs for any security issues

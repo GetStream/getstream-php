@@ -5,6 +5,13 @@ on:
     branches:
       - master
       - '*.x'
+  workflow_dispatch:
+    inputs:
+      resync_packagist:
+        description: 'Ask Packagist to recrawl the repository now, without running a release.'
+        required: false
+        default: false
+        type: boolean
 
 permissions:
   contents: read
@@ -54,7 +61,9 @@ jobs:
   # The tag and the GitHub Release are irreversible, so they run only on the push that merged the Release PR: `ready` requires the pending release's merge commit to be this run's commit. A release from the default branch has no test run, because the Release PR adds only the version bump and changelog to already-tested code; a hotfix release from `N.x` runs the unit lane first, because hotfix commits are pushed without a PR.
   detect:
     name: Detect pending release
-    if: github.ref_name == 'master' || endsWith(github.ref_name, '.x')
+    if: >-
+      (github.event_name == 'push' || !inputs.resync_packagist) &&
+      (github.ref_name == 'master' || endsWith(github.ref_name, '.x'))
     runs-on: { group: github-public-amd64 }
     timeout-minutes: 5
     permissions:
@@ -209,6 +218,52 @@ jobs:
           manifest-file: .release-please-manifest.json
           target-branch: ${{ github.ref_name }}
           skip-github-pull-request: true
+
+  # Backup for the repository's Packagist webhook, which normally reports the tag: if the webhook's
+  # maintainer account or token changes, this still tells Packagist to look now instead of on its
+  # own monthly schedule. Use a different maintainer than the webhook's, so one account change can't
+  # stop both. A token call shows the package as "Legacy Auto-Update" on Packagist until the next
+  # webhook delivery, which is harmless. Idempotent, so the workflow_dispatch input re-announces an existing tag.
+  packagist:
+    name: 📦 Announce to Packagist
+    needs: release
+    if: >-
+      !cancelled() &&
+      (inputs.resync_packagist || needs.release.outputs.release_created == 'true')
+    runs-on: { group: github-public-amd64 }
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - name: Update Packagist
+        env:
+          PACKAGIST_TOKEN: ${{ secrets.PACKAGIST_TOKEN }}
+          PACKAGIST_USERNAME: ${{ vars.PACKAGIST_USERNAME }}
+        run: |
+          if [ -z "$PACKAGIST_TOKEN" ] || [ -z "$PACKAGIST_USERNAME" ]; then
+            echo "::warning::PACKAGIST_TOKEN or PACKAGIST_USERNAME is unset, so Packagist was not told to recrawl. It will pick new tags up on its own schedule."
+            exit 0
+          fi
+
+          # The API takes a repository, not a tag: it recrawls every tag it can see.
+          echo "Asking Packagist to recrawl the repository."
+          response=$(curl -s -w "\n%{http_code}" -X POST \
+            -H "Content-Type: application/json" \
+            -H "Authorization: Bearer $PACKAGIST_USERNAME:$PACKAGIST_TOKEN" \
+            -d '{"repository":{"url":"https://github.com/GetStream/getstream-php"}}' \
+            "https://packagist.org/api/update-package")
+
+          http_code=$(echo "$response" | tail -n1)
+          body=$(echo "$response" | sed '$d')
+
+          if [ "$http_code" -eq 200 ] || [ "$http_code" -eq 202 ]; then
+            echo "Packagist update triggered."
+            echo "$body"
+          else
+            echo "::error::Packagist update failed (HTTP $http_code)"
+            echo "$body"
+            exit 1
+          fi
 
   # The SBOM runs after the tag and the release exist. Nothing needs it, so a failure turns
   # the run red without holding up the release; rerun it by hand with sbom.yml.
