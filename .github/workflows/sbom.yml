@@ -1,0 +1,89 @@
+name: SBOM
+
+# A CycloneDX SBOM of the package's runtime dependencies on a GitHub Release, so a
+# compromised dependency can be traced to the releases that carry it. release.yml calls
+# this after each release. Run it by hand to attach one to an existing release.
+on:
+  workflow_call:
+    inputs:
+      tag:
+        required: true
+        type: string
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Existing release tag, e.g. v13.2.0'
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  # The Composer plugin and its dependencies run here, so this job gets a read-only token:
+  # setup-php writes it into Composer's auth.json.
+  generate:
+    name: 📋 Generate the SBOM
+    runs-on: { group: github-public-amd64 }
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: refs/tags/${{ inputs.tag }}
+          persist-credentials: false
+
+      # cyclonedx-php-composer 7 needs PHP 8.3.
+      - name: Setup PHP
+        uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+        with:
+          php-version: '8.3'
+          tools: composer:v2
+          coverage: none
+
+      # Read from composer.lock, without installing the project's packages. --omit=dev
+      # leaves out require-dev. composer.lock holds the versions CI tested, and
+      # composer.json allows newer ones, so the SBOM says so.
+      - name: Generate the SBOM
+        env:
+          TAG: ${{ inputs.tag }}
+        run: |
+          composer global config --no-interaction allow-plugins.cyclonedx/cyclonedx-php-composer true
+          composer global require --no-interaction --no-progress cyclonedx/cyclonedx-php-composer:7.0.0
+          mkdir -p "${RUNNER_TEMP}/sbom"
+          sbom="${RUNNER_TEMP}/sbom/getstream-php-${TAG#v}.cdx.json"
+          composer CycloneDX:make-sbom --omit=dev --spec-version=1.6 --output-format=JSON \
+            --mc-version="${TAG#v}" --output-file="${RUNNER_TEMP}/raw.cdx.json" composer.json
+          jq '.metadata.properties = (.metadata.properties // []) + [{
+                name: "getstream:sbom:versions",
+                value: "The versions in composer.lock, which CI tested. composer.json allows newer versions, which an install can resolve."
+              }]' "${RUNNER_TEMP}/raw.cdx.json" > "$sbom"
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: sbom
+          path: ${{ runner.temp }}/sbom/*.cdx.json
+          retention-days: 1
+          # A re-run of all jobs uploads again into the same run.
+          overwrite: true
+          if-no-files-found: error
+
+  attach:
+    name: 📎 Attach the SBOM to the release
+    needs: generate
+    runs-on: { group: github-public-amd64 }
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: sbom
+          path: ${{ runner.temp }}/sbom
+
+      - name: Attach the SBOM
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
+        run: gh release upload "$TAG" "${RUNNER_TEMP}"/sbom/*.cdx.json --repo "$GITHUB_REPOSITORY" --clobber
