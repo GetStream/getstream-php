@@ -6,6 +6,7 @@ namespace GetStream\GeneratedModels;
 class NoraEvidenceItem extends BaseModel
 {
     public function __construct(
+        public ?string $contentSha256 = null,
         public ?string $nativeMessageID = null,
         public ?string $recordID = null,
         public ?string $authorID = null,
