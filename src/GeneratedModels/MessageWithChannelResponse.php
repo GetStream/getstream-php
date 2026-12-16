@@ -66,6 +66,10 @@ class MessageWithChannelResponse extends BaseModel
         public ?\DateTime $messageTextUpdatedAt = null,
         public ?string $pollID = null, // Identifier of the poll to include in the message
         public ?PollResponseData $poll = null,
+        public ?array $collectionRefs = null, // Feeds collections this message references, as name:id
+        /** @var array<string, EnrichedCollectionResponse>|null */
+        #[MapOf(EnrichedCollectionResponse::class)]
+        public ?array $collections = null, // The collections in collection_refs with their current data, keyed by reference. A reference that does not resolve has status notfound
         public ?ModerationV2Response $moderation = null,
         public ?array $restrictedVisibility = null, // A list of user ids that have restricted visibility to the message, if the list is not empty, the message is only visible to the users in the list
         public ?DraftResponse $draft = null,
