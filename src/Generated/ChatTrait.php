@@ -1061,6 +1061,19 @@ trait ChatTrait
         return StreamResponse::fromJson($this->makeRequest('POST', $path, $queryParams, $requestData), GeneratedModels\QueryDraftsResponse::class);
     }
     /**
+     * Exports every message of the app in a time window to CSV files. The window is half-open: `since` is included and `until` is excluded, and it spans at most 7 days. One export per app runs at a time; a second request while one is pending or running gets a 400 that names the running task. Read the status and the result files through `GET /tasks/{id}`.
+     *
+     * @param GeneratedModels\ExportMessagesRequest $requestData
+     * @return StreamResponse<GeneratedModels\ExportMessagesResponse>
+     * @throws StreamException
+     */
+    public function exportMessages(GeneratedModels\ExportMessagesRequest $requestData): StreamResponse {
+        $path = '/api/v2/chat/export/messages';
+
+        $queryParams = [];
+        return StreamResponse::fromJson($this->makeRequest('POST', $path, $queryParams, $requestData), GeneratedModels\ExportMessagesResponse::class);
+    }
+    /**
      * Exports channel data to a JSON or CSV file (CSV requires version=v2)
      *
      * @param GeneratedModels\ExportChannelsRequest $requestData
@@ -1155,10 +1168,11 @@ trait ChatTrait
      * @param ?bool $hard
      * @param ?string $deletedBy
      * @param ?bool $deleteForMe
+     * @param ?bool $unlessRead
      * @return StreamResponse<GeneratedModels\DeleteMessageResponse>
      * @throws StreamException
      */
-    public function deleteMessage(string $id, ?bool $hard = null, ?string $deletedBy = null, ?bool $deleteForMe = null): StreamResponse {
+    public function deleteMessage(string $id, ?bool $hard = null, ?string $deletedBy = null, ?bool $deleteForMe = null, ?bool $unlessRead = null): StreamResponse {
         $path = '/api/v2/chat/messages/{id}';
         $path = str_replace('{id}', (string) $id, $path);
 
@@ -1171,6 +1185,9 @@ trait ChatTrait
         }
         if ($deleteForMe !== null) {
             $queryParams['delete_for_me'] = $deleteForMe;
+        }
+        if ($unlessRead !== null) {
+            $queryParams['unless_read'] = $unlessRead;
         }
         $requestData = null;
         return StreamResponse::fromJson($this->makeRequest('DELETE', $path, $queryParams, $requestData), GeneratedModels\DeleteMessageResponse::class);

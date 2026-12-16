@@ -22,6 +22,7 @@ class SubmitAgentFeedbackResponse extends BaseModel
         public ?string $createdBy = null, // Moderator who submitted the correction
         public ?\DateTime $createdAt = null, // When the correction was first saved
         public ?\DateTime $updatedAt = null, // When the correction was last saved
+        public ?string $noraVerdict = null, // What Nora concluded about the item in the corrected review
         public ?string $duration = null,
     ) {
     }

@@ -17,10 +17,16 @@ class AgentReviewResponse extends BaseModel
         public ?string $modelRoute = null, // Model route that produced this review
         public ?string $agentSessionID = null, // Session id of the agent run that produced this review
         public ?object $usage = null, // Token usage reported for this review
-        public ?\DateTime $createdAt = null, // When this review was recorded
+        public ?\DateTime $createdAt = null, // When this review was queued
         public ?string $status = null, // Lifecycle status of the review
         public ?string $skipReason = null, // Why the review was skipped or failed. Set when status is skipped or failed
+        public ?NoraSkipDetailsResponse $skipDetails = null,
         public ?string $reason = null, // Why Nora chose the recommended action
+        public ?string $verdict = null, // What Nora concluded about the item. Set once the review is done
+        public ?string $outcome = null, // What Nora did on the item. closed means Nora marked it reviewed
+        public ?string $moderatorAgreement = null, // Whether the moderator who acted after the review agreed with Nora. Absent until a moderator acts
+        public ?bool $fullContext = null, // True when Nora saw the full context of the item. Set once the review is done
+        public ?string $moderatorVerdictAgreement = null, // Whether the moderator’s decisive content action agrees with Nora’s verdict
     ) {
     }
 

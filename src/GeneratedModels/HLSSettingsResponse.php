@@ -13,6 +13,7 @@ class HLSSettingsResponse extends BaseModel
         public ?bool $enabled = null,
         public ?array $qualityTracks = null,
         public ?LayoutSettingsResponse $layout = null,
+        public ?bool $followRecording = null, // Whether HLS is the live version of the composite recording: it renders with the recording's layout and starts and stops with the recording
     ) {
     }
 

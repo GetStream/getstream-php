@@ -14,6 +14,7 @@ class ModerationFlagResponse extends BaseModel
         public ?string $entityID = null,
         public ?string $entityCreatorID = null,
         public ?ModerationPayloadResponse $moderationPayload = null, // Content payload for moderation
+        public ?ModerationReviewContextResponse $reviewContext = null,
         public ?string $reason = null,
         public ?object $custom = null,
         public ?array $labels = null,
