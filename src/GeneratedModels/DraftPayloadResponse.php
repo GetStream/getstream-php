@@ -26,6 +26,7 @@ class DraftPayloadResponse extends BaseModel
         public ?string $type = null, // Contains type of the message. One of: regular, system
         public ?bool $silent = null, // Whether message is silent or not
         public ?string $pollID = null, // Identifier of the poll to include in the message
+        public ?array $collectionRefs = null, // Feeds collections this message references, as name:id
     ) {
     }
 

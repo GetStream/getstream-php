@@ -1008,10 +1008,11 @@ trait ModerationTrait
      * @param ?bool $removeFutureChannelsBan
      * @param ?string $channelType
      * @param ?string $feedFid
+     * @param ?string $reason
      * @return StreamResponse<GeneratedModels\UnbanResponse>
      * @throws StreamException
      */
-    public function unban(GeneratedModels\UnbanRequest $requestData, string $targetUserID, ?string $channelCid = null, ?string $createdBy = null, ?bool $removeFutureChannelsBan = null, ?string $channelType = null, ?string $feedFid = null): StreamResponse {
+    public function unban(GeneratedModels\UnbanRequest $requestData, string $targetUserID, ?string $channelCid = null, ?string $createdBy = null, ?bool $removeFutureChannelsBan = null, ?string $channelType = null, ?string $feedFid = null, ?string $reason = null): StreamResponse {
         $path = '/api/v2/moderation/unban';
 
         $queryParams = [];
@@ -1032,6 +1033,9 @@ trait ModerationTrait
         }
         if ($feedFid !== null) {
             $queryParams['feed_fid'] = $feedFid;
+        }
+        if ($reason !== null) {
+            $queryParams['reason'] = $reason;
         }
         return StreamResponse::fromJson($this->makeRequest('POST', $path, $queryParams, $requestData), GeneratedModels\UnbanResponse::class);
     }

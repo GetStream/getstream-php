@@ -21,6 +21,7 @@ class MessageRequest extends BaseModel
         public ?array $mentionedUsers = null, // Array of user IDs to mention
         public ?array $mentionedRoles = null,
         public ?array $mentionedGroupIds = null, // List of user group IDs to mention. Group members who are also channel members will receive push notifications. Max 10 groups
+        public ?array $collectionRefs = null, // Feeds collections this message references, as name:id. Each is returned with its current data in the message's collections when the message is read. Max 10
         public ?bool $mentionedChannel = null,
         public ?bool $mentionedHere = null,
         public ?string $quotedMessageID = null,
