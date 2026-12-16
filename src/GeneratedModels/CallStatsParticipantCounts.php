@@ -27,6 +27,10 @@ class CallStatsParticipantCounts extends BaseModel
         public ?int $cqStablePct = null,
         public ?int $usersFailedToJoin = null,
         public ?int $failedJoinAttempts = null,
+        public ?float $estimatedListeningQuality = null, // Listening-time-weighted mean of the users' estimated listening quality, 1-5. It covers the network and the receiver's jitter buffer only, not echo, noise, the microphone, the device or the delay.
+        public ?int $listeningQualityBelowFairPct = null, // Share (0-100) of the scored listening time made of time without audio, plus the received audio of users whose received audio as a whole was estimated below fair (3.6). It is not the share of time in which audio was below fair: a user whose audio was estimated fair or better overall adds only their time without audio.
+        public ?int $listeningQualityUsers = null, // Number of users with an estimated listening quality.
+        public ?int $listeningQualityBelowFairUsers = null, // Number of users whose estimated listening quality was below fair (3.6).
     ) {
     }
 

@@ -64,6 +64,10 @@ class ChatMessageResponse extends BaseModel
         public ?\DateTime $messageTextUpdatedAt = null,
         public ?string $pollID = null,
         public ?PollResponseData $poll = null,
+        public ?array $collectionRefs = null,
+        /** @var array<string, EnrichedCollectionResponse>|null */
+        #[MapOf(EnrichedCollectionResponse::class)]
+        public ?array $collections = null,
         public ?ChatModerationV2Response $moderation = null,
         public ?array $restrictedVisibility = null,
         public ?ChatDraftResponse $draft = null,

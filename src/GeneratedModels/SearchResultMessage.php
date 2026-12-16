@@ -63,6 +63,10 @@ class SearchResultMessage extends BaseModel
         public ?\DateTime $messageTextUpdatedAt = null,
         public ?string $pollID = null,
         public ?PollResponseData $poll = null,
+        public ?array $collectionRefs = null,
+        /** @var array<string, EnrichedCollectionResponse>|null */
+        #[MapOf(EnrichedCollectionResponse::class)]
+        public ?array $collections = null,
         public ?ModerationV2Response $moderation = null,
         public ?array $restrictedVisibility = null,
         public ?DraftResponse $draft = null,
