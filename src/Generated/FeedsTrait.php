@@ -612,7 +612,7 @@ trait FeedsTrait
         return StreamResponse::fromJson($this->makeRequest('POST', $path, $queryParams, $requestData), GeneratedModels\CreateCollectionsResponse::class);
     }
     /**
-     * Insert new collections or update existing ones in a batch operation. Only the custom data field is updatable for existing collections.
+     * Insert new collections or update existing ones in a batch operation. A deleted collection is created again from the request. Only the custom data field is updatable for existing collections.
      *
      * @param GeneratedModels\UpsertCollectionsRequest $requestData
      * @return StreamResponse<GeneratedModels\UpsertCollectionsResponse>
