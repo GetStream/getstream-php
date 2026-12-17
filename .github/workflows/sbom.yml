@@ -24,7 +24,7 @@ jobs:
   # setup-php writes it into Composer's auth.json.
   generate:
     name: 📋 Generate the SBOM
-    runs-on: { group: github-public-amd64 }
+    runs-on: { group: stream-public-amd64, labels: public-amd64-2core }
     timeout-minutes: 10
     permissions:
       contents: read
@@ -72,7 +72,7 @@ jobs:
   attach:
     name: 📎 Attach the SBOM to the release
     needs: generate
-    runs-on: { group: github-public-amd64 }
+    runs-on: { group: stream-public-amd64, labels: public-amd64-small }
     timeout-minutes: 5
     permissions:
       contents: write
