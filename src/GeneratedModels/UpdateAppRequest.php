@@ -69,6 +69,8 @@ class UpdateAppRequest extends BaseModel
         public ?bool $memberCustomOnMentionedUsersEnabled = null,
         public ?bool $memberCustomOnTypingEventsEnabled = null,
         public ?bool $twoWayBlockEffectEnabled = null,
+        public ?bool $videoDailyDigestEnabled = null, // Turns the daily livestream digest on or off. Turning it on needs video_daily_digest_call_types
+        public ?array $videoDailyDigestCallTypes = null, // The call types the daily livestream digest covers: names of the app's call types, without duplicates. Replaces the stored list as a whole. Cannot be empty while the digest is on
         public ?AgentReviewSettingsPayload $agentReview = null, // Settings for the moderation agent reviewer, which reviews moderation outcomes and proposes or applies an action.
         public ?MessageMarksConfig $messageMarks = null, // The app's message marks policy: the mark types it defines or overrides, and the privacy switch. The channel type's mark_types says which of them are on in its channels.
         public ?MessageSchemaSettings $messageSchema = null, // The app's message schema settings: how strictly messages and reactions are checked, and the JSON Schemas they are checked against.
