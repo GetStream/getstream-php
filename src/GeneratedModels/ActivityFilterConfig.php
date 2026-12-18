@@ -7,6 +7,7 @@ class ActivityFilterConfig extends BaseModel
 {
     public function __construct(
         public ?bool $excludeOwnerActivities = null, // When true, activities authored by the feed owner are excluded from feed reads
+        public ?bool $includeViewerHidden = null, // When true, activities the requesting user hid are kept in this group's feed reads and returned with hidden: true
     ) {
     }
 
