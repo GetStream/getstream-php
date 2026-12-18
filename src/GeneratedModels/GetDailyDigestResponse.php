@@ -24,6 +24,7 @@ class GetDailyDigestResponse extends BaseModel
         /** @var array<BroadcastDigest>|null */
         #[ArrayOf(BroadcastDigest::class)]
         public ?array $broadcasts = null,
+        public ?array $callTypes = null,
     ) {
     }
 
