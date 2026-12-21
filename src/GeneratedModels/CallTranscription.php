@@ -16,6 +16,7 @@ class CallTranscription extends BaseModel
         public ?string $sessionID = null,
         public ?string $language = null,
         public ?bool $translated = null,
+        public ?string $model = null,
     ) {
     }
 
