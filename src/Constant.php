@@ -6,5 +6,5 @@ namespace GetStream;
 
 class Constant
 {
-    public const VERSION = '13.3.0'; // x-release-please-version
+    public const VERSION = '13.4.0'; // x-release-please-version
 }
