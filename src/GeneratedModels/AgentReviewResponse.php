@@ -6,12 +6,20 @@ namespace GetStream\GeneratedModels;
 class AgentReviewResponse extends BaseModel
 {
     public function __construct(
+        public ?array $nextSteps = null, // Recommended moderator steps. Investigation can accompany any step, including mark_reviewed when content should stay as it is.
+        /** @var array<NoraDetectionResponse>|null */
+        #[ArrayOf(NoraDetectionResponse::class)]
+        public ?array $detectionAssessments = null, // Independent results for each supported classifier label. Excludes blocklists.
+        public ?string $originalVisibility = null, // Visibility at review time.
+        public ?string $recommendedVisibility = null, // allow, shadow_block or remove. Check next_steps before acting.
+        public ?string $confidenceLevel = null, // Low, medium or high confidence in this recommendation.
+        public ?string $investigation = null, // What a moderator should check beyond handling this message.
         /** @var array<AgentReviewJudgmentResponse>|null */
         #[ArrayOf(AgentReviewJudgmentResponse::class)]
         public ?array $judgments = null, // Per-label judgments, with the evidence the agent quoted
         public ?string $summary = null, // Short summary of the review
         public ?string $flagAssessment = null, // Whether the flag is supported, a likely false positive, or uncertain
-        public ?string $recommendedAction = null, // Action the agent recommends for the item
+        public ?string $recommendedAction = null, // Content action for reviews without next_steps.
         public ?float $confidence = null, // The agent's confidence in its recommended action, from 0 to 1
         public ?bool $contextIncomplete = null, // True when the agent did not have the full context it needed
         public ?string $modelRoute = null, // Model route that produced this review
@@ -26,7 +34,7 @@ class AgentReviewResponse extends BaseModel
         public ?string $outcome = null, // What Nora did on the item. closed means Nora marked it reviewed
         public ?string $moderatorAgreement = null, // Whether the moderator who acted after the review agreed with Nora. Absent until a moderator acts
         public ?bool $fullContext = null, // True when Nora saw the full context of the item. Set once the review is done
-        public ?string $moderatorVerdictAgreement = null, // Whether the moderator’s decisive content action agrees with Nora’s verdict
+        public ?string $moderatorVerdictAgreement = null, // Whether the moderator’s final content visibility matches Nora’s recommendation
     ) {
     }
 
