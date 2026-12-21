@@ -7,11 +7,13 @@ class SubmitActionRequest extends BaseModel
 {
     public function __construct(
         public ?string $itemID = null, // UUID of the review queue item to act on
-        public ?string $actionType = null, // Type of moderation action to perform. One of: mark_reviewed, delete_message, delete_activity, delete_comment, delete_reaction, delete_poll, delete_poll_option, delete_poll_answer, ban, custom, unban, restore, delete_user, delete_user_messages, unblock, block, shadow_block, unmask, kick_user, end_call, escalate, de_escalate, agent_recommendation
+        public ?string $actionType = null, // Type of moderation action to perform. One of: mark_reviewed, delete_message, delete_activity, delete_comment, edit_activity, edit_comment, delete_reaction, delete_poll, delete_poll_option, delete_poll_answer, ban, custom, unban, restore, delete_user, delete_user_messages, unblock, block, shadow_block, unmask, kick_user, end_call, escalate, de_escalate, agent_recommendation
         public ?string $appealID = null, // UUID of the appeal to act on (required for reject_appeal, optional for other actions)
         public ?DeleteMessageRequestPayload $deleteMessage = null, // Configuration for message deletion action
         public ?DeleteActivityRequestPayload $deleteActivity = null, // Configuration for activity deletion action
         public ?DeleteCommentRequestPayload $deleteComment = null, // Configuration for comment deletion action
+        public ?EditContentRequestPayload $editActivity = null, // Configuration for editing the text of an activity or comment. Only text changes; author, custom data and attachments are kept.
+        public ?EditContentRequestPayload $editComment = null, // Configuration for editing the text of an activity or comment. Only text changes; author, custom data and attachments are kept.
         public ?DeletePollRequestPayload $deletePoll = null, // Configuration for poll deletion action. Poll deletion is always permanent.
         public ?DeletePollOptionRequestPayload $deletePollOption = null, // Configuration for deleting the single poll option a review item was raised for. Deletion is permanent; the rest of the poll is kept.
         public ?DeletePollAnswerRequestPayload $deletePollAnswer = null, // Configuration for deleting the free-text poll answer a review item was raised for. Chat polls only. Deletion is permanent; the poll and other votes are kept.
