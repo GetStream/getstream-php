@@ -25,6 +25,7 @@ class CallSettingsRequest extends BaseModel
         public ?EncryptionSettingsRequest $encryption = null,
         public ?TranscodingSettingsRequest $transcoding = null,
         public ?LifecycleSettingsRequest $lifecycle = null,
+        public ?DeliverySettingsRequest $delivery = null, // Controls how viewers receive a livestream
     ) {
     }
 
