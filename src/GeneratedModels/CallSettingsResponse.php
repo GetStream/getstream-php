@@ -26,6 +26,7 @@ class CallSettingsResponse extends BaseModel
         public ?TranscodingSettingsResponse $transcoding = null, // TranscodingSettings is the payload for server-side WebRTC transcoding settings
         public ?LifecycleSettingsResponse $lifecycle = null, // LifecycleSettings is the payload for call lifecycle settings
         public ?object $extraOpts = null,
+        public ?DeliverySettingsResponse $delivery = null, // DeliverySettings is the payload for how viewers receive a livestream
     ) {
     }
 

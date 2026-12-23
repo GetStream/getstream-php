@@ -11,7 +11,7 @@ class QueryReviewQueueRequest extends BaseModel
         #[ArrayOf(SortParamRequest::class)]
         public ?array $sort = null, // Sorting parameters for the results
         public ?bool $lockItems = null, // Whether to lock items for review (true), unlock items (false), or just fetch (nil)
-        public ?int $lockDuration = null, // Duration for which items should be locked
+        public ?int $lockDuration = null, // How long the items stay locked, in seconds. Defaults to 300 (5 minutes). Locks last at most 24 hours (86400), and longer durations are reduced to that. Numbers of 1,000,000 and above are read as nanoseconds (legacy).
         public ?int $lockCount = null, // Number of items to lock (1-25)
         public ?bool $statsOnly = null, // Whether to return only statistics
         public ?bool $excludeDefaultActionConfig = null,
