@@ -20,6 +20,7 @@ class FeedResponse extends BaseModel
         public ?int $followerCount = null, // Number of followers of this feed
         public ?int $followingCount = null, // Number of feeds this feed follows
         public ?int $activityCount = null,
+        public ?int $visibleActivityCount = null, // Number of activities in the feed the user can see: shadowed activities are excluded, except the user's own (activity_count includes them all). Only returned when the request sets include_visible_activity_count.
         public ?int $pinCount = null, // Number of pinned activities in this feed
         /** @var array<FollowResponse>|null */
         #[ArrayOf(FollowResponse::class)]

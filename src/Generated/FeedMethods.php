@@ -109,14 +109,16 @@ trait FeedMethods
         return $this->feedsV3Client->changeFeedVisibility($this->feedGroup, $this->feedId, $requestData);
     }
     /**
-     * Returns the number of activities in a feed, the total number of comments on those activities (including nested replies), and the sum of both. The comment total is cached for a few seconds on large feeds.
+     * Returns the number of activities in a feed, the total number of comments on those activities (including nested replies), and the sum of both. With include_visible_activity_count it also returns visible_activity_count. The comment total is cached for a few seconds on large feeds.
      *
+     * @param ?bool $includeVisibleActivityCount
+     * @param ?string $userID
      * @return StreamResponse<GeneratedModels\GetFeedCountsResponse>
      * @throws StreamException
      */
     public function getFeedCounts(
-        ): StreamResponse {
-        return $this->feedsV3Client->getFeedCounts($this->feedGroup, $this->feedId);
+        ?bool $includeVisibleActivityCount = null, ?string $userID = null): StreamResponse {
+        return $this->feedsV3Client->getFeedCounts($this->feedGroup, $this->feedId,$includeVisibleActivityCount, $userID);
     }
     /**
      * Add, remove, or set members for a feed
