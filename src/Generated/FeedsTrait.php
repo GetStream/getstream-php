@@ -1313,19 +1313,27 @@ trait FeedsTrait
         return StreamResponse::fromJson($this->makeRequest('POST', $path, $queryParams, $requestData), GeneratedModels\ChangeFeedVisibilityResponse::class);
     }
     /**
-     * Returns the number of activities in a feed, the total number of comments on those activities (including nested replies), and the sum of both. The comment total is cached for a few seconds on large feeds.
+     * Returns the number of activities in a feed, the total number of comments on those activities (including nested replies), and the sum of both. With include_visible_activity_count it also returns visible_activity_count. The comment total is cached for a few seconds on large feeds.
      *
      * @param string $feedGroupID
      * @param string $feedID
+     * @param ?bool $includeVisibleActivityCount
+     * @param ?string $userID
      * @return StreamResponse<GeneratedModels\GetFeedCountsResponse>
      * @throws StreamException
      */
-    public function getFeedCounts(string $feedGroupID, string $feedID): StreamResponse {
+    public function getFeedCounts(string $feedGroupID, string $feedID, ?bool $includeVisibleActivityCount = null, ?string $userID = null): StreamResponse {
         $path = '/api/v2/feeds/feed_groups/{feed_group_id}/feeds/{feed_id}/counts';
         $path = str_replace('{feed_group_id}', (string) $feedGroupID, $path);
         $path = str_replace('{feed_id}', (string) $feedID, $path);
 
         $queryParams = [];
+        if ($includeVisibleActivityCount !== null) {
+            $queryParams['include_visible_activity_count'] = $includeVisibleActivityCount;
+        }
+        if ($userID !== null) {
+            $queryParams['user_id'] = $userID;
+        }
         $requestData = null;
         return StreamResponse::fromJson($this->makeRequest('GET', $path, $queryParams, $requestData), GeneratedModels\GetFeedCountsResponse::class);
     }
