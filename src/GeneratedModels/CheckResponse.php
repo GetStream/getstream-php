@@ -21,6 +21,9 @@ class CheckResponse extends BaseModel
         public ?string $duration = null,
         public ?string $llmModel = null, // ID of the LLM model that produced the verdict (e.g. gpt-4o-mini). Omitted when no LLM ran synchronously (e.g. Bodyguard-only checks or async moderation)
         public ?string $llmReasoningEffort = null, // reasoning_effort sent with the LLM request that produced the verdict. Omitted when the request did not send one
+        /** @var array<ImageCheckResponse>|null */
+        #[ArrayOf(ImageCheckResponse::class)]
+        public ?array $imageChecks = null, // Whether each image in the payload was actually moderated, in request order. An image that could not be fetched or decoded does not change recommended_action, so check this list before treating keep as safe. Omitted when no image moderation applies: the policy does not moderate images, it only has text (OCR) rules and the app has no engine to run them, or the user has bypass_moderation
     ) {
     }
 

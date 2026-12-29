@@ -17,6 +17,7 @@ class AIImageConfig extends BaseModel
         /** @var array<BodyguardRule>|null */
         #[ArrayOf(BodyguardRule::class)]
         public ?array $ocrSeverityRules = null,
+        public ?LLMConfig $llmConfig = null,
     ) {
     }
 

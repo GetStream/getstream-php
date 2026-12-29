@@ -18,6 +18,9 @@ class ModerationCheckCompletedEvent extends BaseModel
         public ?string $recommendedAction = null, // The recommended action
         public ?string $reviewQueueItemID = null, // The review queue item ID
         public ?ModerationPayloadResponse $moderationPayload = null, // Content payload for moderation
+        /** @var array<ImageCheckResponse>|null */
+        #[ArrayOf(ImageCheckResponse::class)]
+        public ?array $imageChecks = null, // Whether each image was actually moderated. Omitted when the policy does not moderate images, and when the images are still being moderated in the background: text and images, video and audio each send their own event, and the event for the images has this list
     ) {
     }
 
