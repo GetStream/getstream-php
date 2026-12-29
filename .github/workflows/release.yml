@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
     inputs:
       resync_packagist:
-        description: 'Ask Packagist to recrawl the repository now, without running a release.'
+        description: 'Verify the latest GitHub release on Packagist without creating a release.'
         required: false
         default: false
         type: boolean
@@ -219,10 +219,10 @@ jobs:
           target-branch: ${{ github.ref_name }}
           skip-github-pull-request: true
 
-  # Packagist reads the tag itself; this only tells it to look now instead of on its own
-  # schedule. Idempotent, so the workflow_dispatch input re-announces an existing tag.
+  # The signed push webhook triggers the recrawl. Keep the existing dispatch
+  # input so callers can recheck publication without running release-please.
   packagist:
-    name: 📦 Announce to Packagist
+    name: 📦 Verify Packagist publication
     needs: release
     if: >-
       !cancelled() &&
@@ -232,35 +232,41 @@ jobs:
     permissions:
       contents: read
     steps:
-      - name: Update Packagist
+      - name: Check the release version and commit in Composer's index
+        shell: bash
         env:
-          PACKAGIST_TOKEN: ${{ secrets.PACKAGIST_TOKEN }}
-          PACKAGIST_USERNAME: ${{ vars.PACKAGIST_USERNAME }}
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.release.outputs.tag_name }}
+          VERIFY_LATEST: ${{ inputs.resync_packagist }}
         run: |
-          if [ -z "$PACKAGIST_TOKEN" ] || [ -z "$PACKAGIST_USERNAME" ]; then
-            echo "::warning::PACKAGIST_TOKEN or PACKAGIST_USERNAME is unset, so Packagist was not told to recrawl. It will pick new tags up on its own schedule."
-            exit 0
+          sha="$GITHUB_SHA"
+          if [[ "$VERIFY_LATEST" == "true" ]]; then
+            TAG=$(gh api "repos/$GITHUB_REPOSITORY/releases/latest" --jq '.tag_name')
+            sha=$(gh api "repos/$GITHUB_REPOSITORY/commits/refs/tags/$TAG" --jq '.sha')
           fi
-
-          # The API takes a repository, not a tag: it recrawls every tag it can see.
-          echo "Asking Packagist to recrawl the repository."
-          response=$(curl -s -w "\n%{http_code}" -X POST \
-            -H "Content-Type: application/json" \
-            -H "Authorization: Bearer $PACKAGIST_USERNAME:$PACKAGIST_TOKEN" \
-            -d '{"repository":{"url":"https://github.com/GetStream/getstream-php"}}' \
-            "https://packagist.org/api/update-package")
-
-          http_code=$(echo "$response" | tail -n1)
-          body=$(echo "$response" | sed '$d')
-
-          if [ "$http_code" -eq 200 ] || [ "$http_code" -eq 202 ]; then
-            echo "Packagist update triggered."
-            echo "$body"
-          else
-            echo "::error::Packagist update failed (HTTP $http_code)"
-            echo "$body"
+          if [[ -z "$TAG" || ! "$sha" =~ ^[0-9a-f]{40}$ ]]; then
+            echo "::error::Could not identify the release tag and commit."
             exit 1
           fi
+
+          package=getstream/getstream-php
+          index="https://repo.packagist.org/p2/$package.json"
+          echo "Waiting for $package $TAG at $sha in Composer's index."
+          for attempt in {1..16}; do
+            if curl -fsS --max-time 10 "$index" |
+              jq -e --arg package "$package" --arg version "${TAG#v}" --arg sha "$sha" '
+                any(.packages[$package][];
+                  (.version | ltrimstr("v")) == $version and .source.reference == $sha)
+              ' > /dev/null; then
+              echo "Verified $package $TAG at $sha."
+              exit 0
+            fi
+            if (( attempt < 16 )); then
+              sleep 20
+            fi
+          done
+          echo "::error::Could not verify $package $TAG at $sha. Check the Packagist webhook delivery and Composer index, then rerun the failed job."
+          exit 1
 
   # The SBOM runs after the tag and the release exist. Nothing needs it, so a failure turns
   # the run red without holding up the release; rerun it by hand with sbom.yml.
