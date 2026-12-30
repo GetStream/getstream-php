@@ -19,6 +19,7 @@ class AIVideoConfigResponse extends BaseModel
         #[ArrayOf(BodyguardRule::class)]
         public ?array $ocrSeverityRules = null,
         public ?AIAudioConfigResponse $audioConfig = null,
+        public ?LLMConfig $llmConfig = null,
     ) {
     }
 

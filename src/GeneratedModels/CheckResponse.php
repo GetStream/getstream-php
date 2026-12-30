@@ -19,7 +19,7 @@ class CheckResponse extends BaseModel
         #[ArrayOf(IntentScoreResponse::class)]
         public ?array $intentScores = null, // Score (0-100) of each policy intent topic against this request's text, in policy order (test mode only; omitted when the policy has no topics or scoring failed)
         public ?string $duration = null,
-        public ?string $llmModel = null, // ID of the LLM model that produced the verdict (e.g. gpt-4o-mini). Omitted when no LLM ran synchronously (e.g. Bodyguard-only checks or async moderation)
+        public ?string $llmModel = null, // ID of the LLM model that produced the verdict (e.g. gpt-6-luna). Omitted when no LLM ran synchronously (e.g. Bodyguard-only checks or async moderation)
         public ?string $llmReasoningEffort = null, // reasoning_effort sent with the LLM request that produced the verdict. Omitted when the request did not send one
         /** @var array<ImageCheckResponse>|null */
         #[ArrayOf(ImageCheckResponse::class)]

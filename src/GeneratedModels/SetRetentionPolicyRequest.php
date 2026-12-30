@@ -9,6 +9,7 @@ class SetRetentionPolicyRequest extends BaseModel
         public ?string $policy = null, // What a retention policy applies to.
         public ?int $maxAgeHours = null,
         public ?string $channelType = null,
+        public ?bool $skipNotification = null,
     ) {
     }
 

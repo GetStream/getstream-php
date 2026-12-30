@@ -1820,7 +1820,7 @@ trait ChatTrait
         return StreamResponse::fromJson($this->makeRequest('GET', $path, $queryParams, $requestData), GeneratedModels\GetRetentionPolicyResponse::class);
     }
     /**
-     * Creates or updates a retention policy for the app. The 'inactive-channels-by-type' policy sets the 'max_age_hours' rule of the channel type given by 'channel_type', which overrides 'inactive-channels' for that type; the 'old-messages-by-type' policy does the same for 'old-messages'. Their response carries the saved rule in 'channel_type_rule'. Server-side only.
+     * Creates or updates a retention policy for the app. The 'inactive-channels-by-type' policy sets the 'max_age_hours' rule of the channel type given by 'channel_type', which overrides 'inactive-channels' for that type; the 'old-messages-by-type' policy does the same for 'old-messages'. Their response carries the saved rule in 'channel_type_rule'. Set 'skip_notification' (allowed only for 'inactive-channels-by-type' on channel_type 'agent') to suppress the admin warning email on initial automated default provisioning or an idempotent retry with the same max_age_hours. Server-side only.
      *
      * @param GeneratedModels\SetRetentionPolicyRequest $requestData
      * @return StreamResponse<GeneratedModels\SetRetentionPolicyResponse>
