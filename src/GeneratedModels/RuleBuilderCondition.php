@@ -44,6 +44,7 @@ class RuleBuilderCondition extends BaseModel
         public ?IntentRuleParameters $intentRuleParams = null, // intent_rule params: policy intent topic label and the minimum final score (1-100) that fires the condition
         public ?AppChannelCountParameters $appChannelCountParams = null, // app_channel_count params: fires when the app creates at least threshold distinct channels within time_window
         public ?AppMessageCountParameters $appMessageCountParams = null, // app_message_count params: fires when the app sends at least threshold chat messages within time_window
+        public ?SplitMessageParameters $splitMessageParams = null, // split_message params: how a user's recent short messages in a channel are joined, and the blocklists and LLM labels the joined text is matched against
     ) {
     }
 
