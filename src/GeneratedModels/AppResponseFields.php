@@ -92,6 +92,7 @@ class AppResponseFields extends BaseModel
         public ?MessageSchemaSettings $messageSchema = null, // The app's message schema settings: how strictly messages and reactions are checked, and the JSON Schemas they are checked against.
         public ?bool $videoDailyDigestEnabled = null, // Whether the daily livestream digest is on for the app.
         public ?array $videoDailyDigestCallTypes = null, // The call types the daily livestream digest covers. Omitted when the app has no list.
+        public ?bool $aiModerationEnabled = null, // Whether AI moderation is enabled for the app's organization.
     ) {
     }
 

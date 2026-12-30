@@ -12,6 +12,7 @@ class UpdateMessagePartialRequest extends BaseModel
         public ?array $unset = null, // Array of field names to unset
         public ?string $userID = null,
         public ?UserRequest $user = null, // User request object
+        public ?bool $forceModeration = null, // If true, forces moderation to run for server-side requests. By default, server-side requests skip moderation. Client-side requests always run moderation regardless of this field.
     ) {
     }
 
