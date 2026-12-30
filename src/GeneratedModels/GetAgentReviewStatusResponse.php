@@ -23,6 +23,10 @@ class GetAgentReviewStatusResponse extends BaseModel
         public ?int $possibleFalseNegatives = null, // Distinct queue items Nora flagged from unflagged messages in the last 7 UTC days
         public ?int $skipped = null, // Reviews skipped without a verdict in the last 7 UTC days
         public ?int $failed = null, // Reviews that failed permanently in the last 7 UTC days
+        /** @var array<AgentReviewDayResponse>|null */
+        #[ArrayOf(AgentReviewDayResponse::class)]
+        public ?array $daily = null, // Up to 90 UTC days of published task and agreement counts
+        public ?bool $statsPending = null, // The current seven-day window is still being populated
     ) {
     }
 

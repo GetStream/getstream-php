@@ -7,7 +7,7 @@ class AgentReviewTaskStatusResponse extends BaseModel
 {
     public function __construct(
         public ?string $type = null, // The agent_review task
-        public ?int $reviewed = null, // Reviews of this task that finished in the last 7 days
+        public ?int $reviewed = null, // Reviews of this task that finished in the reporting period
         public ?int $falsePositive = null, // Wrong first-layer flags in this task
         public ?int $violation = null, // Confirmed first-layer flags in this task
         public ?int $uncertain = null, // Reviews needing moderator judgment in this task
