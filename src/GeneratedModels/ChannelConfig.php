@@ -47,6 +47,7 @@ class ChannelConfig extends BaseModel
         public ?AutoTranslationConfig $autoTranslation = null, // Auto translation settings. Unset fields take the default on a channel type and keep the channel type's value in config overrides.
         public ?int $messageEditWindow = null,
         public ?int $messageDeleteWindow = null,
+        public ?bool $promoteOnLastModeratorLeave = null,
         public ?\DateTime $createdAt = null,
         public ?\DateTime $updatedAt = null,
         public ?array $commands = null, // List of commands that channel supports
