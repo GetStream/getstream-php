@@ -9,7 +9,7 @@ class FeedViewResponse extends BaseModel
         public ?string $id = null, // Unique identifier for the custom feed view
         /** @var array<ActivitySelectorConfigResponse>|null */
         #[ArrayOf(ActivitySelectorConfigResponse::class)]
-        public ?array $activitySelectors = null, // Configured activity selectors
+        public ?array $activitySelectors = null, // Configuration for activity selectors. Logically identical selectors are rejected.
         public ?RankingConfig $ranking = null,
         public ?AggregationConfig $aggregation = null,
         public ?\DateTime $lastUsedAt = null, // When the feed view was last used

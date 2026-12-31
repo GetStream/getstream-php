@@ -22,7 +22,7 @@ class FeedGroupResponse extends BaseModel
         public ?array $activityProcessors = null, // Configuration for activity processors
         /** @var array<ActivitySelectorConfigResponse>|null */
         #[ArrayOf(ActivitySelectorConfigResponse::class)]
-        public ?array $activitySelectors = null, // Configuration for activity selectors
+        public ?array $activitySelectors = null, // Configuration for activity selectors. Logically identical selectors are rejected.
         public ?RankingConfig $ranking = null,
         public ?AggregationConfig $aggregation = null,
         public ?ActivityFilterConfig $activityFilter = null,
