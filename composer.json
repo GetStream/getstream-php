@@ -14,7 +14,7 @@
         "api",
         "sdk"
     ],
-    "version": "13.4.0",
+    "version": "13.5.0",
     "type": "library",
     "license": "MIT",
     "authors": [
