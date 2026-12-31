@@ -8,7 +8,7 @@ class UpdateFeedViewRequest extends BaseModel
     public function __construct(
         /** @var array<ActivitySelectorConfig>|null */
         #[ArrayOf(ActivitySelectorConfig::class)]
-        public ?array $activitySelectors = null, // Updated configuration for selecting activities
+        public ?array $activitySelectors = null, // Configuration for activity selectors. Logically identical selectors are rejected.
         public ?RankingConfig $ranking = null,
         public ?AggregationConfig $aggregation = null,
     ) {
